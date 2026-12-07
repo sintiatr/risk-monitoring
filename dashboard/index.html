@@ -52,40 +52,38 @@
     :root {
       --ink: #0B0B0C;
       --brand: #FFF500;
-      --brand-deep: #FFC800;
+      --brand-deep: #fecc19;
       --line: #ECE9DF;
     }
 
+
+    /* KPI card warna penuh: kuning-oranye doff, senada logo */
     .kpi-card {
+      --kpi-bg: #fefc95;
       position: relative;
       overflow: hidden;
-      background: #fff;
-      border: 1px solid var(--line);
+      background: var(--kpi-bg);
+      color: var(--ink);
+      border: 1px solid #fff53f;
       border-radius: 1rem;
       padding: 1.1rem 1rem 0.95rem;
-      box-shadow: 0 1px 2px rgba(11, 11, 12, .04), 0 6px 18px -8px rgba(11, 11, 12, .10);
+      box-shadow: 0 1px 2px rgba(11, 11, 12, .06), 0 6px 18px -8px rgba(11, 11, 12, .18);
       transition: transform .2s ease, box-shadow .2s ease;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
     }
 
     .kpi-card:hover {
       transform: translateY(-2px);
-      box-shadow: 0 10px 26px -10px rgba(11, 11, 12, .22);
-    }
-
-    .kpi-accent {
-      position: absolute;
-      left: 0;
-      right: 0;
-      top: 0;
-      height: 4px;
+      box-shadow: 0 10px 26px -10px rgba(11, 11, 12, .3);
     }
 
     .kpi-label {
       font-size: 11px;
-      font-weight: 700;
+      font-weight: 800;
       letter-spacing: .06em;
       text-transform: uppercase;
-      color: #64748b;
+      color: #3B2A00;
     }
 
     .kpi-value {
@@ -99,7 +97,8 @@
 
     .kpi-sub {
       font-size: 11px;
-      color: #64748b;
+      font-weight: 600;
+      color: #3B2A00;
       margin-top: .35rem;
     }
 
@@ -108,6 +107,8 @@
       font-weight: 800;
       padding: 2px 8px;
       border-radius: 9999px;
+      background: var(--ink);
+      color: #FFE08A;
     }
 
     .kpi-icon {
@@ -119,12 +120,14 @@
       justify-content: center;
       font-size: 1.05rem;
       flex-shrink: 0;
+      background: rgba(255, 255, 255, .55);
+      color: #3B2A00;
     }
 
     .kpi-bar {
       height: 6px;
       border-radius: 9999px;
-      background: #F1F0E8;
+      background: rgba(255, 255, 255, .65);
       margin-top: .55rem;
       overflow: hidden;
     }
@@ -132,6 +135,7 @@
     .kpi-bar>div {
       height: 100%;
       border-radius: 9999px;
+      background: var(--ink);
       transition: width .6s ease;
     }
 
@@ -242,7 +246,7 @@
     .legend-dot {
       width: .55rem;
       height: .55rem;
-      border-radius: 9999px;
+      border-radius: 0;
       flex-shrink: 0;
     }
 
@@ -327,6 +331,609 @@
     .hl-pill b {
       color: var(--ink);
     }
+
+    /* ===== Dashboard Tab Styles ===== */
+    .dash-tab-btn {
+      white-space: nowrap;
+    }
+
+    .dash-tab-btn[aria-selected="true"] {
+      background: #FFF500;
+      color: #0B0B0C;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, .12);
+      border: 1px solid #FFD700;
+    }
+
+    .dash-tab-btn[aria-selected="false"] {
+      background: transparent;
+      color: #64748b;
+      border: 1px solid transparent;
+    }
+
+    .dash-tab-btn[aria-selected="false"]:hover {
+      background: #F7F6F0;
+      color: #334155;
+      border-color: var(--line);
+    }
+
+    @media (max-width: 640px) {
+      .dash-tab-btn {
+        flex: 1 1 0;
+        min-width: 0;
+        flex-direction: column;
+        gap: 2px;
+        padding-left: 4px;
+        padding-right: 4px;
+        font-size: 11px;
+        line-height: 1.25;
+        text-align: center;
+      }
+    }
+
+    /* ===== Peta Risiko (5x5 Heatmap) ===== */
+    /* Kolom: judul sumbu | angka sumbu | 5 sel sama lebar. Tinggi sel (--hm-h) diseragamkan lewat JS */
+    .hm-grid-shell {
+      position: relative;
+      display: grid;
+      grid-template-columns: 16px 28px repeat(5, minmax(0, 1fr));
+      gap: 4px;
+      align-items: stretch;
+    }
+
+    .hm-card {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .hm-card>[id^="heatmap"] {
+      container-type: inline-size;
+      padding: 8px 6px 2px 0;
+    }
+
+    .hm-y-title {
+      grid-column: 1;
+      grid-row: 1 / span 5;
+      writing-mode: vertical-rl;
+      transform: rotate(180deg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: .05em;
+      text-transform: uppercase;
+      color: #475569;
+    }
+
+    .hm-axis {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 0;
+      padding: 0;
+      background: #F1F5F9;
+      border: 1px solid #CBD5E1;
+      border-radius: .45rem;
+      font-size: 12px;
+      font-weight: 800;
+      color: #0F172A;
+      cursor: pointer;
+      transition: background .15s ease, color .15s ease;
+    }
+
+    .hm-axis:hover,
+    .hm-axis:focus-visible,
+    .hm-axis.is-open {
+      background: #0F172A;
+      border-color: #0F172A;
+      color: #FFF500;
+    }
+
+    .hm-axis-x {
+      height: 28px;
+    }
+
+    .hm-axis-popover {
+      position: absolute;
+      z-index: 60;
+      width: max-content;
+      max-width: 230px;
+      padding: 9px 12px;
+      border-radius: .65rem;
+      background: #0F172A;
+      color: #E2E8F0;
+      font-size: 11px;
+      line-height: 1.45;
+      box-shadow: 0 10px 25px rgba(15, 23, 42, .35);
+    }
+
+    .hm-axis-popover b {
+      display: block;
+      color: #FFF500;
+      font-size: 12px;
+    }
+
+    .hm-cell {
+      position: relative;
+      height: var(--hm-h, 64px);
+      min-width: 0;
+      border-radius: .55rem;
+      padding: 5px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      border: 1px solid rgba(15, 23, 42, .2);
+      transition: transform .45s cubic-bezier(.34, 1.4, .64, 1), box-shadow .3s ease, opacity .3s ease, filter .3s ease;
+    }
+
+    .hm-cell-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 10px;
+      font-weight: 800;
+      line-height: 1;
+      flex-shrink: 0;
+    }
+
+    .hm-pills {
+      flex: 1 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 3px;
+      align-content: center;
+      justify-content: center;
+    }
+
+    .hm-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 26px;
+      padding: 3px 4px;
+      border-radius: .35rem;
+      font-size: 10px;
+      font-weight: 800;
+      line-height: 1.1;
+      background: rgba(255, 255, 255, .95);
+      color: #0F172A;
+      border: 1px solid rgba(15, 23, 42, .32);
+      box-shadow: 0 1px 2px rgba(0, 0, 0, .14);
+      cursor: pointer;
+      transition: transform .12s ease, background .12s ease, box-shadow .12s ease;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .hm-pill:hover,
+    .hm-pill.is-linked,
+    .hm-pill.is-focus {
+      transform: scale(1.12);
+      background: #0F172A;
+      color: #FFF500;
+      border-color: #FFF500;
+      box-shadow: 0 3px 8px rgba(15, 23, 42, .35);
+    }
+
+    /* Sorotan saat satu risiko dipilih */
+    .hm-grid-shell.is-focusing .hm-cell {
+      opacity: .38;
+      filter: saturate(.7);
+    }
+
+    .hm-grid-shell.is-focusing .hm-cell.is-zoom {
+      opacity: 1;
+      filter: none;
+      transform: scale(1.22);
+      z-index: 6;
+      box-shadow: 0 0 0 3px #0F172A, 0 12px 26px rgba(15, 23, 42, .45);
+    }
+
+    /* Panah Aktual -> Target digambar di atas kedua kartu peta */
+    .hm-overlay {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+      pointer-events: none;
+      z-index: 15;
+    }
+
+    .hm-mover {
+      position: absolute;
+      z-index: 16;
+      transform: translate(-50%, -50%);
+      padding: 3px 7px;
+      border-radius: .4rem;
+      border: 2px solid #FFF500;
+      background: #0F172A;
+      color: #FFF500;
+      font-size: 11px;
+      font-weight: 800;
+      white-space: nowrap;
+      pointer-events: none;
+    }
+
+    .hm-focus-bar {
+      position: sticky;
+      bottom: 12px;
+      z-index: 20;
+    }
+
+    @container (max-width: 420px) {
+      .hm-grid-shell {
+        grid-template-columns: 13px 22px repeat(5, minmax(0, 1fr));
+        gap: 2px;
+      }
+
+      .hm-cell {
+        padding: 2px;
+        gap: 2px;
+      }
+
+      .hm-pills {
+        gap: 2px;
+      }
+
+      .hm-pill {
+        min-width: 21px;
+        font-size: 8.5px;
+        padding: 2px 1px;
+      }
+
+      .hm-axis-x {
+        height: 22px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .hm-cell {
+        transition: none;
+      }
+    }
+
+    /* ===== Penyempurnaan tampilan: lebih ringkas & seragam ===== */
+    html {
+      font-size: 15px;
+    }
+
+    body {
+      font-feature-settings: 'tnum' 1, 'cv11' 1;
+      -webkit-font-smoothing: antialiased;
+      color: #1E293B;
+    }
+
+    .kpi-card {
+      padding: .8rem .95rem .75rem;
+      border-radius: .9rem;
+    }
+
+    .kpi-label {
+      font-size: 10px;
+      letter-spacing: .08em;
+    }
+
+    .kpi-value {
+      font-size: 1.55rem;
+      line-height: 1.1;
+    }
+
+    .kpi-sub {
+      font-size: 10.5px;
+      margin-top: .25rem;
+      line-height: 1.35;
+    }
+
+    .kpi-chip {
+      font-size: 10px;
+      padding: 1px 7px;
+    }
+
+    .kpi-icon {
+      width: 2rem;
+      height: 2rem;
+      border-radius: .65rem;
+      font-size: .85rem;
+    }
+
+    .kpi-bar {
+      height: 5px;
+      margin-top: .4rem;
+    }
+
+    .chart-card {
+      padding: .85rem .95rem .9rem;
+      border-radius: .9rem;
+      border-top-width: 2px;
+    }
+
+    .chart-head {
+      margin-bottom: .4rem;
+    }
+
+    .chart-title {
+      font-size: .85rem;
+      letter-spacing: -.005em;
+    }
+
+    .chart-sub {
+      font-size: 10.5px;
+      line-height: 1.4;
+    }
+
+    .chart-dl {
+      width: 1.75rem;
+      height: 1.75rem;
+      font-size: .7rem;
+    }
+
+    .hm-grid-shell {
+      max-width: 440px;
+      margin-inline: auto;
+    }
+
+    @media (max-width: 640px) {
+      html {
+        font-size: 14px;
+      }
+    }
+
+    /* ===== Cetak: satu dokumen A4 landscape berisi Dashboard + 3 tab =====
+       Kelas print-all dipasang di <body> oleh JS tepat sebelum cetak, sehingga tata letak
+       dan ukuran grafik sudah final saat dokumen dibuat. */
+    .print-only {
+      display: none;
+    }
+
+    @page {
+      size: A4 landscape;
+      margin: 8mm;
+    }
+
+    @media print {
+      html {
+        font-size: 14px;
+      }
+
+      * {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+    }
+
+    body.print-all {
+      background: #fff !important;
+      display: block;
+    }
+
+    body.print-all .no-print,
+    body.print-all header,
+    body.print-all footer,
+    body.print-all .fixed,
+    body.print-all #hmFocusBar,
+    body.print-all #hmAxisPopover,
+    body.print-all .chart-dl,
+    body.print-all #highlightStrip,
+    body.print-all .hm-hint {
+      display: none !important;
+    }
+
+    body.print-all .print-only {
+      display: block;
+    }
+
+    body.print-all main {
+      width: 1050px;
+      max-width: 1050px;
+      margin: 0 auto;
+      padding: 0;
+    }
+
+    body.print-all .view-content {
+      display: none !important;
+    }
+
+    body.print-all #view-dashboard {
+      display: block !important;
+    }
+
+    body.print-all #tab-rencana,
+    body.print-all #tab-efektivitas {
+      display: grid !important;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      margin-top: 14px;
+    }
+
+    body.print-all #tab-peta-risiko {
+      display: block !important;
+      margin-top: 14px;
+    }
+
+    body.print-all #tab-peta-risiko>*+* {
+      margin-top: 12px;
+    }
+
+    body.print-all #tab-efektivitas,
+    body.print-all #tab-peta-risiko {
+      break-before: page;
+      page-break-before: always;
+      margin-top: 0;
+    }
+
+    body.print-all #sunGrid {
+      display: grid !important;
+      break-before: page;
+      page-break-before: always;
+    }
+
+    body.print-all #view-dashboard>section:first-of-type {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    body.print-all .grid.md\:grid-cols-2,
+    body.print-all .grid.lg\:grid-cols-5 {
+      display: grid;
+    }
+
+    body.print-all .md\:grid-cols-2 {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    body.print-all .lg\:grid-cols-5 {
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+    }
+
+    body.print-all .chart-card,
+    body.print-all .kpi-card {
+      break-inside: avoid;
+      page-break-inside: avoid;
+      box-shadow: none !important;
+      transform: none !important;
+    }
+
+    body.print-all .chart-card {
+      border: 1px solid #E2E8F0;
+      border-top: 2px solid var(--brand-deep);
+    }
+
+    body.print-all #view-dashboard {
+      font-size: 12px;
+    }
+
+    #printHeader {
+      border-bottom: 3px solid #FFF500;
+      padding: 0 0 8px;
+      margin: 0 auto 12px;
+      width: 1050px;
+    }
+
+    #printHeader .ph-title {
+      font-size: 20px;
+      font-weight: 800;
+      color: #0B0B0C;
+    }
+
+    #printHeader .ph-title span {
+      font-size: 11px;
+      background: #FFF500;
+      border-radius: 9999px;
+      padding: 2px 10px;
+      margin-left: 8px;
+      vertical-align: middle;
+    }
+
+    #printHeader .ph-sub {
+      font-size: 12px;
+      color: #475569;
+      margin-top: 2px;
+    }
+
+    #printHeader .ph-meta {
+      font-size: 10.5px;
+      color: #64748B;
+      margin-top: 2px;
+    }
+
+    .print-section {
+      grid-column: 1 / -1;
+      font-size: 14px;
+      font-weight: 800;
+      color: #0B0B0C;
+      padding-left: 8px;
+      border-left: 4px solid #FFF500;
+      margin: 0 0 2px;
+      break-after: avoid;
+    }
+
+    body.print-all .chart-card>.relative {
+      height: 255px !important;
+    }
+
+    body.print-all #chartEfek {
+      max-height: 190px;
+    }
+
+    body.print-all #sunGrid .relative {
+      height: 330px !important;
+    }
+
+    /* ===== KPI card terang & transparan (tint kuning logo) ===== */
+    .kpi-card {
+      --kpi-bg: rgba(254, 252, 149, .5);
+      background: linear-gradient(160deg, rgba(255, 253, 190, .75) 0%, rgba(254, 252, 149, .38) 100%);
+      -webkit-backdrop-filter: blur(6px);
+      backdrop-filter: blur(6px);
+      border: 1px solid rgba(255, 245, 63, .85);
+      color: #1F2937;
+      box-shadow: 0 1px 2px rgba(11, 11, 12, .05), 0 8px 20px -12px rgba(120, 100, 0, .35);
+    }
+
+    .kpi-card::before {
+      content: none;
+    }
+
+    .kpi-card:hover {
+      box-shadow: 0 12px 26px -12px rgba(120, 100, 0, .45);
+    }
+
+    .kpi-label {
+      color: #5B4A00;
+    }
+
+    .kpi-value {
+      color: #0B0B0C;
+    }
+
+    .kpi-sub {
+      color: #4B5563;
+      font-weight: 600;
+    }
+
+    .kpi-chip {
+      background: #0B0B0C;
+      color: #FFF500;
+    }
+
+    .kpi-icon {
+      background: rgba(255, 255, 255, .6);
+      color: #5B4A00;
+    }
+
+    .kpi-bar {
+      background: rgba(255, 255, 255, .7);
+    }
+
+    .kpi-bar>div {
+      background: #0B0B0C;
+    }
+
+    /* ===== Heatmap: kotak padat, simetris, tanpa celah antar sel ===== */
+    .hm-grid-shell {
+      gap: 0 !important;
+      grid-template-columns: 20px 26px repeat(5, minmax(0, 1fr)) !important;
+    }
+
+    .hm-cell {
+      border: 0;
+      border-radius: 0;
+      box-shadow: inset 0 0 0 .5px rgba(15, 23, 42, .55);
+    }
+
+    .hm-axis {
+      border: 0;
+      border-radius: 0;
+      background: #F1F5F9;
+      box-shadow: inset 0 0 0 .5px #94A3B8;
+    }
+
+    .hm-grid-shell .hm-axis-x {
+      height: 26px;
+    }
+
+    #sunGrid .relative {
+      cursor: default;
+    }
   </style>
 </head>
 
@@ -367,19 +974,19 @@
       <button onclick="navSwitchView('view-dashboard')" id="navBtnDashboard"
         class="sidebar-nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl font-medium transition text-[#FFF500] bg-slate-800/90 border border-[#FFF500]/60 shadow-sm shadow-[#FFF500]/10 text-left font-semibold">
         <i class="fa-solid fa-chart-pie w-5 text-center text-base"></i>
-        <span>Dashboard & Grafik</span>
+        <span>Dashboard</span>
       </button>
 
       <button onclick="navSwitchView('view-matriks')" id="navBtnMatriks"
         class="sidebar-nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl font-medium text-slate-300 hover:bg-slate-800/80 hover:text-white transition text-left">
         <i class="fa-solid fa-table-cells w-5 text-center text-base"></i>
-        <span>Matriks Risiko</span>
+        <span>Ringkasan Pengendalian Risiko</span>
       </button>
 
       <button onclick="navSwitchView('view-register')" id="navBtnRegister"
         class="sidebar-nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl font-medium text-slate-300 hover:bg-slate-800/80 hover:text-white transition text-left">
         <i class="fa-solid fa-table-list w-5 text-center text-base"></i>
-        <span>Tabel Risiko</span>
+        <span>Detail Pengendalian Risiko</span>
       </button>
 
       <button onclick="navSwitchView('view-apps-script')" id="navBtnAppsScript"
@@ -423,7 +1030,7 @@
   <header
     class="bg-gradient-to-r from-[#0B0B0C] via-[#1A1A1D] to-[#0B0B0C] text-white shadow-lg sticky top-0 z-40 border-b-2 border-[#FFF500]">
     <div
-      class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex flex-col sm:flex-row items-center justify-between gap-3">
+      class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2.5 flex flex-col sm:flex-row items-center justify-between gap-3">
       <div class="flex items-center space-x-3.5">
         <!-- Tombol Garis Tiga (Hamburger Menu) -->
         <button onclick="toggleSidebar(true)" aria-label="Buka Menu Navigasi"
@@ -433,9 +1040,9 @@
 
         <img src="images/logo-esdm.png"
           onerror="if(!this.dataset.t1){this.dataset.t1='1';this.src='../images/logo-esdm.png';}else if(!this.dataset.t2){this.dataset.t2='1';this.src='images/logo-esdm.jpg';}else if(!this.dataset.t3){this.dataset.t3='1';this.src='../images/logo-esdm.jpg';}"
-          alt="Logo Kementerian ESDM" class="w-11 h-11 object-contain">
+          alt="Logo Kementerian ESDM" class="w-10 h-10 object-contain">
         <div>
-          <h1 class="text-lg sm:text-xl font-bold tracking-tight text-white flex items-center gap-2">
+          <h1 class="text-base sm:text-lg font-bold tracking-tight text-white flex items-center gap-2">
             Monitoring Pengendalian Risiko
             <span class="text-xs bg-[#FFF500] text-slate-950 font-bold px-2.5 py-0.5 rounded-full shadow-sm">TW
               III 2026</span>
@@ -446,7 +1053,12 @@
 
       <!-- Action button di header -->
       <div class="flex flex-wrap items-center gap-2 no-print">
-        <button onclick="window.print()"
+        <button id="btnFullscreen" type="button" onclick="toggleFullscreen()" title="Layar penuh (keluar dengan Esc)"
+          class="text-xs bg-white/10 hover:bg-white/20 text-slate-200 hover:text-[#FFF500] px-3.5 py-2 rounded-lg border border-slate-700 hover:border-[#FFF500]/60 transition flex items-center gap-1.5">
+          <i id="iconFullscreen" class="fa-solid fa-expand"></i>
+          <span id="textFullscreen">Layar Penuh</span>
+        </button>
+        <button onclick="cetakLaporan()"
           class="text-xs bg-white/10 hover:bg-white/20 text-slate-200 hover:text-[#FFF500] px-3.5 py-2 rounded-lg border border-slate-700 hover:border-[#FFF500]/60 transition flex items-center gap-1.5 shadow-sm font-medium">
           <i class="fa-solid fa-print"></i>
           <span>Cetak PDF</span>
@@ -470,7 +1082,7 @@
         <label class="flex items-center gap-1.5 cursor-pointer text-slate-300 hover:text-white select-none transition">
           <input type="checkbox" id="autoSyncToggle" checked onchange="toggleAutoSync(this.checked)"
             class="rounded text-amber-400 focus:ring-0 w-3.5 h-3.5 accent-[#FFF500] cursor-pointer">
-          <span class="text-[11px]">Auto-Sync Real-Time (60 dtk)</span>
+          <span class="text-[11px]">Auto-Sync Dashboard &amp; Grafik (60 dtk)</span>
         </label>
         <button onclick="syncLiveNow()" id="btnSyncLive"
           class="hover:text-white transition flex items-center gap-1 text-[11px] text-[#FFF500] hover:underline font-semibold">
@@ -481,77 +1093,79 @@
   </div>
 
   <!-- Main Content -->
-  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
+  <!-- Kop dokumen: hanya tampil saat dicetak -->
+  <div id="printHeader" class="print-only">
+    <div class="ph-title">Monitoring Pengendalian Risiko <span>TW III 2026</span></div>
+    <div class="ph-sub">Inspektorat Jenderal Kementerian Energi dan Sumber Daya Mineral</div>
+    <div id="printMeta" class="ph-meta"></div>
+  </div>
+
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-4 space-y-4">
 
     <!-- VIEW 0: DASHBOARD RINGKASAN & GRAFIK -->
-    <div id="view-dashboard" class="view-content space-y-5">
+    <div id="view-dashboard" class="view-content space-y-4">
 
       <!-- KPI: 4 angka utama, tiap kartu satu ukuran berbeda (tanpa duplikasi) -->
-      <section class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
+      <section class="grid grid-cols-2 lg:grid-cols-4 gap-3 items-stretch">
         <!-- Kode risiko -->
         <div class="kpi-card">
-          <div class="kpi-accent" style="background:linear-gradient(90deg,#FFF500,#FFB800)"></div>
           <div class="flex items-start justify-between gap-3">
             <div class="min-w-0">
               <p class="kpi-label">Kode Risiko</p>
               <h3 id="kpiTotalKode" class="kpi-value">-</h3>
               <p class="kpi-sub">Risiko teridentifikasi</p>
             </div>
-            <div class="kpi-icon" style="background:#FFF9C2;color:#8A6D00"><i
-                class="fa-solid fa-triangle-exclamation"></i></div>
+            <div class="kpi-icon"><i class="fa-solid fa-triangle-exclamation"></i></div>
           </div>
         </div>
 
         <!-- Titik mitigasi -->
         <div class="kpi-card">
-          <div class="kpi-accent" style="background:linear-gradient(90deg,#38BDF8,#2563EB)"></div>
           <div class="flex items-start justify-between gap-3">
             <div class="min-w-0">
               <p class="kpi-label">Titik Mitigasi</p>
               <h3 id="kpiTotalTitik" class="kpi-value">-</h3>
               <p class="kpi-sub">Pasangan risiko × PIC</p>
             </div>
-            <div class="kpi-icon" style="background:#E0F2FE;color:#0369A1"><i class="fa-solid fa-bullseye"></i></div>
+            <div class="kpi-icon"><i class="fa-solid fa-bullseye"></i></div>
           </div>
         </div>
 
         <!-- Pengendalian terlaksana -->
         <div class="kpi-card">
-          <div class="kpi-accent" style="background:linear-gradient(90deg,#34D399,#059669)"></div>
           <div class="flex items-start justify-between gap-3">
             <div class="min-w-0 flex-1">
               <p class="kpi-label">Pengendalian Lengkap</p>
               <div class="flex items-baseline gap-2">
                 <h3 id="kpiSudah" class="kpi-value">-</h3>
-                <span id="kpiSudahPct" class="kpi-chip" style="background:#D1FAE5;color:#047857">0%</span>
+                <span id="kpiSudahPct" class="kpi-chip">0%</span>
               </div>
               <div class="kpi-bar">
-                <div id="kpiSudahBar" style="width:0%;background:linear-gradient(90deg,#34D399,#059669)"></div>
+                <div id="kpiSudahBar" style="width:0%"></div>
               </div>
               <p id="kpiRencana" class="kpi-sub">-</p>
               <p id="kpiRencana2" class="kpi-sub" style="margin-top:.15rem">-</p>
             </div>
-            <div class="kpi-icon" style="background:#D1FAE5;color:#047857"><i class="fa-solid fa-circle-check"></i>
+            <div class="kpi-icon"><i class="fa-solid fa-circle-check"></i>
             </div>
           </div>
         </div>
 
         <!-- Efektivitas dinilai -->
         <div class="kpi-card">
-          <div class="kpi-accent" style="background:linear-gradient(90deg,#A78BFA,#7C3AED)"></div>
           <div class="flex items-start justify-between gap-3">
             <div class="min-w-0 flex-1">
               <p class="kpi-label">Efektivitas Sudah Dinilai</p>
               <div class="flex items-baseline gap-2">
                 <h3 id="kpiEfek" class="kpi-value">-</h3>
-                <span id="kpiEfekPct" class="kpi-chip" style="background:#EDE9FE;color:#6D28D9">0%</span>
+                <span id="kpiEfekPct" class="kpi-chip">0%</span>
               </div>
               <div class="kpi-bar">
-                <div id="kpiEfekBar" style="width:0%;background:linear-gradient(90deg,#A78BFA,#7C3AED)"></div>
+                <div id="kpiEfekBar" style="width:0%"></div>
               </div>
               <p id="kpiEfekSub" class="kpi-sub">-</p>
             </div>
-            <div class="kpi-icon" style="background:#EDE9FE;color:#6D28D9"><i class="fa-solid fa-star-half-stroke"></i>
+            <div class="kpi-icon"><i class="fa-solid fa-star-half-stroke"></i>
             </div>
           </div>
         </div>
@@ -560,77 +1174,206 @@
       <!-- Sorotan otomatis (dihitung dari data, bukan teks tetap) -->
       <section id="highlightStrip" class="flex flex-col lg:flex-row gap-2.5 text-xs"></section>
 
-      <!-- Grafik -->
-      <section class="grid grid-cols-1 lg:grid-cols-12 gap-5">
-
-        <!-- 1. Capaian per unit -->
-        <div class="chart-card lg:col-span-7">
-          <div class="chart-head">
-            <div>
-              <h3 class="chart-title"><span class="chart-dot" style="background:#1E3A8A"></span>Capaian per Unit Eselon
-                II</h3>
-              <p class="chart-sub">Status tiap titik mitigasi (lengkap = semua rencana tindak terealisasi). Angka di
-                ujung bar = persentase titik lengkap. Klik bar untuk rincian.</p>
-            </div>
-            <button onclick="downloadChart('unit','Capaian_per_Unit')" class="chart-dl" title="Unduh PNG"
-              aria-label="Unduh grafik capaian per unit">
-              <i class="fa-solid fa-download"></i>
-            </button>
-          </div>
-          <div id="legendUnit" class="legend-row"></div>
-          <div class="relative h-[370px]"><canvas id="chartUnit"></canvas></div>
+      <!-- Tab Grafik -->
+      <section>
+        <!-- Tab Navigation -->
+        <div
+          class="flex items-center gap-0 bg-white border border-[var(--line)] rounded-2xl p-1.5 shadow-sm mb-4 no-print">
+          <button onclick="switchDashTab('tab-rencana')" id="tabBtn-rencana"
+            class="dash-tab-btn flex-1 flex items-center justify-center gap-2 py-2 px-4 rounded-xl text-[13px] font-semibold transition-all duration-200 bg-[#FFF500] text-slate-900 shadow-sm border border-[#FFD700]/60"
+            aria-selected="true">
+            <i class="fa-solid fa-list-check text-sm"></i>
+            <span>Realisasi Rencana Tindak</span>
+          </button>
+          <button onclick="switchDashTab('tab-efektivitas')" id="tabBtn-efektivitas"
+            class="dash-tab-btn flex-1 flex items-center justify-center gap-2 py-2 px-4 rounded-xl text-[13px] font-semibold transition-all duration-200 text-slate-500 hover:text-slate-800 hover:bg-slate-50"
+            aria-selected="false">
+            <i class="fa-solid fa-star-half-stroke text-sm"></i>
+            <span>Efektivitas</span>
+          </button>
+          <button onclick="switchDashTab('tab-peta-risiko')" id="tabBtn-peta-risiko"
+            class="dash-tab-btn flex-1 flex items-center justify-center gap-2 py-2 px-4 rounded-xl text-[13px] font-semibold transition-all duration-200 text-slate-500 hover:text-slate-800 hover:bg-slate-50"
+            aria-selected="false">
+            <i class="fa-solid fa-map text-sm"></i>
+            <span>Peta Risiko</span>
+          </button>
         </div>
 
-        <!-- 2. Efektivitas total -->
-        <div class="chart-card lg:col-span-5">
-          <div class="chart-head">
-            <div>
-              <h3 class="chart-title"><span class="chart-dot" style="background:#F59E0B"></span>Efektivitas Pengendalian
-              </h3>
-              <p class="chart-sub">Penilaian efektivitas per titik mitigasi.</p>
+        <!-- Tab 1: Realisasi Rencana Tindak -->
+        <div id="tab-rencana" class="dash-tab-panel grid grid-cols-1 lg:grid-cols-2 gap-4">
+          <h2 class="print-only print-section">1. Realisasi Rencana Tindak</h2>
+          <!-- 1. Capaian per unit -->
+          <div class="chart-card">
+            <div class="chart-head">
+              <div>
+                <h3 class="chart-title"><span class="chart-dot" style="background:#1E3A8A"></span>Capaian per Unit
+                </h3>
+                <p class="chart-sub">Status tiap titik mitigasi (lengkap = semua rencana tindak terealisasi). Angka di
+                  dalam bar = jumlah titik. Sorot bar untuk persentase, klik untuk rincian.</p>
+              </div>
+              <button onclick="downloadChart('unit','Capaian_per_Unit')" class="chart-dl" title="Unduh PNG"
+                aria-label="Unduh grafik capaian per unit">
+                <i class="fa-solid fa-download"></i>
+              </button>
             </div>
-            <button onclick="downloadChart('efek','Efektivitas_Pengendalian')" class="chart-dl" title="Unduh PNG"
-              aria-label="Unduh grafik efektivitas">
-              <i class="fa-solid fa-download"></i>
-            </button>
+            <div id="legendUnit" class="legend-row"></div>
+            <div class="relative h-[300px]"><canvas id="chartUnit"></canvas></div>
           </div>
-          <div class="relative h-[220px] w-full max-w-[260px] mx-auto"><canvas id="chartEfek"></canvas></div>
-          <div id="legendEfek" class="legend-list"></div>
+
+          <!-- 2. Realisasi Rencana Tindak per PIC -->
+          <div class="chart-card">
+            <div class="chart-head">
+              <div>
+                <h3 class="chart-title"><span class="chart-dot" style="background:#1E3A8A"></span>Realisasi Rencana
+                  Tindak per PIC</h3>
+                <p class="chart-sub">Persentase rencana tindak yang terealisasi. Angka di ujung bar = terealisasi/total.
+                  Klik bar untuk rincian.</p>
+              </div>
+              <button onclick="downloadChart('rencana','Realisasi_Rencana_Tindak_per_PIC')" class="chart-dl"
+                title="Unduh PNG" aria-label="Unduh grafik realisasi rencana">
+                <i class="fa-solid fa-download"></i>
+              </button>
+            </div>
+            <div id="legendRencana" class="legend-row"></div>
+            <div class="relative h-[300px]"><canvas id="chartRencana"></canvas></div>
+          </div>
         </div>
 
-        <!-- 3. Realisasi rencana tindak per PIC -->
-        <div class="chart-card lg:col-span-6">
-          <div class="chart-head">
-            <div>
-              <h3 class="chart-title"><span class="chart-dot" style="background:#1E3A8A"></span>Realisasi Rencana Tindak
-                per PIC</h3>
-              <p class="chart-sub">Persentase rencana tindak yang terealisasi. Angka di ujung bar = terealisasi/total.
-                Klik bar untuk rincian.</p>
+        <!-- Tab 2: Efektivitas -->
+        <div id="tab-efektivitas" class="dash-tab-panel hidden grid grid-cols-1 lg:grid-cols-2 gap-4">
+          <h2 class="print-only print-section">2. Efektivitas Pengendalian</h2>
+          <!-- 3. Efektivitas total (donut) -->
+          <div class="chart-card">
+            <div class="chart-head">
+              <div>
+                <h3 class="chart-title"><span class="chart-dot" style="background:#F59E0B"></span>Efektivitas
+                  Pengendalian</h3>
+                <p class="chart-sub">Penilaian efektivitas per titik mitigasi.</p>
+              </div>
+              <button onclick="downloadChart('efek','Efektivitas_Pengendalian')" class="chart-dl" title="Unduh PNG"
+                aria-label="Unduh grafik efektivitas">
+                <i class="fa-solid fa-download"></i>
+              </button>
             </div>
-            <button onclick="downloadChart('rencana','Realisasi_Rencana_Tindak_per_PIC')" class="chart-dl"
-              title="Unduh PNG" aria-label="Unduh grafik realisasi rencana">
-              <i class="fa-solid fa-download"></i>
-            </button>
+            <div class="relative h-[190px] w-full max-w-[230px] mx-auto"><canvas id="chartEfek"></canvas></div>
+            <div id="legendEfek" class="legend-list"></div>
           </div>
-          <div id="legendRencana" class="legend-row"></div>
-          <div class="relative h-[400px]"><canvas id="chartRencana"></canvas></div>
+
+          <!-- 4. Efektivitas per PIC -->
+          <div class="chart-card">
+            <div class="chart-head">
+              <div>
+                <h3 class="chart-title"><span class="chart-dot" style="background:#0284C7"></span>Efektivitas per PIC
+                </h3>
+                <p class="chart-sub">Komposisi penilaian per PIC (100% = seluruh titik PIC). Angka di ujung bar = titik
+                  sudah dinilai/total.</p>
+              </div>
+              <button onclick="downloadChart('efekPic','Efektivitas_per_PIC')" class="chart-dl" title="Unduh PNG"
+                aria-label="Unduh grafik efektivitas per PIC">
+                <i class="fa-solid fa-download"></i>
+              </button>
+            </div>
+            <div id="legendEfekPic" class="legend-row"></div>
+            <div class="relative h-[300px]"><canvas id="chartEfekPic"></canvas></div>
+          </div>
         </div>
 
-        <!-- 4. Efektivitas per PIC -->
-        <div class="chart-card lg:col-span-6">
-          <div class="chart-head">
-            <div>
-              <h3 class="chart-title"><span class="chart-dot" style="background:#0284C7"></span>Efektivitas per PIC</h3>
-              <p class="chart-sub">Komposisi penilaian per PIC (100% = seluruh titik PIC). Angka di ujung bar = titik
-                sudah dinilai/total.</p>
+        <!-- Tab 3: Peta Risiko (2 Heatmap 5x5: Aktual & Target) -->
+        <div id="tab-peta-risiko" class="dash-tab-panel hidden space-y-4">
+          <h2 class="print-only print-section">3. Peta Risiko</h2>
+          <!-- Ringkasan jumlah risiko per level: Aktual -> Target -->
+          <div id="petaSummaryStrip" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 text-xs"></div>
+          <p class="hm-hint text-[11px] text-slate-500"><i class="fa-solid fa-hand-pointer mr-1"></i>Klik kode risiko
+            untuk
+            melihat perpindahan Aktual ke Target. Klik angka sumbu untuk keterangan level.</p>
+
+          <!-- 2 Grafik Heat Map Peta Risiko -->
+          <div id="hmMaps" class="relative grid grid-cols-1 md:grid-cols-2 gap-3 lg:gap-5">
+            <!-- 1. Heatmap Aktual -->
+            <div class="chart-card hm-card">
+              <div class="chart-head">
+                <div>
+                  <h3 class="chart-title"><span class="chart-dot" style="background:#DC2626"></span>Peta Risiko Aktual
+                    (Inherent Risk)</h3>
+                  <p class="chart-sub">Berdasarkan Kemungkinan (kolom S) dan Dampak (kolom T) pada sheet <b>RR Itjen
+                      2026</b>.</p>
+                </div>
+                <button onclick="downloadHeatmap('aktual')" class="chart-dl" title="Unduh PNG"
+                  aria-label="Unduh peta risiko aktual">
+                  <i class="fa-solid fa-download"></i>
+                </button>
+              </div>
+              <div id="heatmapAktual"></div>
             </div>
-            <button onclick="downloadChart('efekPic','Efektivitas_per_PIC')" class="chart-dl" title="Unduh PNG"
-              aria-label="Unduh grafik efektivitas per PIC">
-              <i class="fa-solid fa-download"></i>
+
+            <!-- 2. Heatmap Target -->
+            <div class="chart-card hm-card">
+              <div class="chart-head">
+                <div>
+                  <h3 class="chart-title"><span class="chart-dot" style="background:#16A34A"></span>Peta Risiko Target
+                    (Harapan)</h3>
+                  <p class="chart-sub">Berdasarkan Kemungkinan (kolom AD) dan Dampak (kolom AE) pada sheet <b>RR Itjen
+                      2026</b>.</p>
+                </div>
+                <button onclick="downloadHeatmap('target')" class="chart-dl" title="Unduh PNG"
+                  aria-label="Unduh peta risiko target">
+                  <i class="fa-solid fa-download"></i>
+                </button>
+              </div>
+              <div id="heatmapTarget"></div>
+            </div>
+          </div>
+
+          <!-- Sebaran risiko per level: cincin dalam = level, cincin luar = tiap risiko -->
+          <div class="no-print">
+            <button id="btnSebaran" type="button" onclick="toggleSebaran()" aria-expanded="false" aria-controls="sunGrid"
+              class="w-full sm:w-auto inline-flex items-center justify-center gap-2 text-xs font-semibold px-4 py-2 rounded-xl bg-white border border-[var(--line)] text-slate-700 hover:border-[#FFD700] hover:bg-[#FFFBD6] transition shadow-sm">
+              <i id="iconSebaran" class="fa-solid fa-chart-pie"></i>
+              <span id="textSebaran">Tampilkan Sebaran Risiko per Level</span>
+              <i id="chevSebaran" class="fa-solid fa-chevron-down text-[10px] transition-transform"></i>
             </button>
           </div>
-          <div id="legendEfekPic" class="legend-row"></div>
-          <div class="relative h-[400px]"><canvas id="chartEfekPic"></canvas></div>
+          <div id="sunGrid" class="hidden grid grid-cols-1 md:grid-cols-2 gap-3 lg:gap-5">
+            <div class="chart-card">
+              <div class="chart-head">
+                <div>
+                  <h3 class="chart-title"><span class="chart-dot" style="background:#DC2626"></span>Sebaran Risiko per
+                    Level
+                    (Aktual)</h3>
+                  <p class="chart-sub">Cincin dalam = level risiko, cincin luar = tiap kode risiko. Klik risiko untuk
+                    menandainya di heatmap.</p>
+                </div>
+              </div>
+              <div class="relative h-[320px]"><canvas id="chartSunAktual"></canvas></div>
+            </div>
+            <div class="chart-card">
+              <div class="chart-head">
+                <div>
+                  <h3 class="chart-title"><span class="chart-dot" style="background:#16A34A"></span>Sebaran Risiko per
+                    Level
+                    (Target)</h3>
+                  <p class="chart-sub">Cincin dalam = level risiko, cincin luar = tiap kode risiko. Klik risiko untuk
+                    menandainya di heatmap.</p>
+                </div>
+              </div>
+              <div class="relative h-[320px]"><canvas id="chartSunTarget"></canvas></div>
+            </div>
+          </div>
+
+          <!-- Keterangan perpindahan risiko terpilih -->
+          <div id="hmFocusBar" class="hm-focus-bar hidden" aria-live="polite">
+            <div
+              class="mx-auto max-w-3xl flex flex-wrap items-center justify-between gap-2 rounded-2xl bg-slate-900 text-slate-100 px-4 py-3 shadow-2xl text-xs">
+              <div id="hmFocusText" class="min-w-0 w-full sm:w-auto sm:flex-1"></div>
+              <div class="flex items-center gap-2">
+                <button type="button" onclick="openHeatmapRiskModal(hmFocusNo)"
+                  class="px-2.5 py-1.5 rounded-lg bg-[#FFF500] text-slate-950 font-bold">Lihat rincian</button>
+                <button type="button" onclick="clearHmFocus()"
+                  class="px-2.5 py-1.5 rounded-lg bg-white/10 hover:bg-white/20" aria-label="Tutup sorotan"><i
+                    class="fa-solid fa-xmark"></i> Tutup</button>
+              </div>
+            </div>
+          </div>
         </div>
       </section>
     </div>
@@ -642,7 +1385,7 @@
         <button onclick="switchView('view-dashboard')"
           class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white hover:bg-amber-50/70 text-slate-800 hover:text-amber-800 text-xs font-semibold shadow-sm border border-slate-200 hover:border-amber-300 transition">
           <i class="fa-solid fa-arrow-left text-[11px]"></i>
-          <span>Kembali ke Dashboard & Grafik</span>
+          <span>Kembali ke Dashboard</span>
         </button>
       </div>
 
@@ -652,7 +1395,7 @@
           <div>
             <h3 class="text-sm font-bold text-slate-900 flex items-center gap-2">
               <i class="fa-solid fa-border-all text-amber-700"></i>
-              Matriks Pengendalian Risiko
+              Ringkasan Pengendalian Risiko
             </h3>
             <p class="text-xs text-slate-500">Klik pada cell mana saja untuk membaca detail lengkap pengendalian dan
               efektivitas</p>
@@ -717,7 +1460,7 @@
         <div class="flex items-center gap-2.5 w-full md:w-auto">
           <button onclick="switchView('view-dashboard')"
             class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-slate-100 hover:bg-[#FFF500]/30 hover:border-[#FFF500] text-slate-800 hover:text-slate-950 text-xs font-semibold border border-slate-200 transition shrink-0 shadow-sm"
-            title="Kembali ke Dashboard & Grafik">
+            title="Kembali ke Dashboard">
             <i class="fa-solid fa-arrow-left text-[11px]"></i>
             <span class="hidden sm:inline">Dashboard</span>
           </button>
@@ -732,7 +1475,7 @@
 
         <div class="flex flex-wrap items-center gap-2 w-full md:w-auto justify-end">
           <!-- Filter PIC Mitigasi (G) Lengkap -->
-          <select id="filterPic" onchange="applyFilters()"
+          <select id="filterPic" onchange="onManualFilterChange()"
             class="text-xs py-2 px-2.5 bg-slate-50 border border-slate-200 rounded-xl text-slate-700 focus:outline-none focus:ring-2 focus:ring-[#FFF500]">
             <option value="ALL">Semua PIC Mitigasi</option>
             <optgroup label="Unit Inspektorat">
@@ -752,7 +1495,7 @@
           </select>
 
           <!-- Filter Status Pengendalian (Sudah / Belum) -->
-          <select id="filterStatus" onchange="applyFilters()"
+          <select id="filterStatus" onchange="onManualFilterChange()"
             class="text-xs py-2 px-2.5 bg-slate-50 border border-slate-200 rounded-xl text-slate-700 focus:outline-none focus:ring-2 focus:ring-[#FFF500]">
             <option value="ALL">Semua Status</option>
             <option value="Sudah Dilakukan">Sudah Dilakukan</option>
@@ -760,7 +1503,7 @@
           </select>
 
           <!-- Filter Efektivitas Pengendalian -->
-          <select id="filterEfek" onchange="applyFilters()"
+          <select id="filterEfek" onchange="onManualFilterChange()"
             class="text-xs py-2 px-2.5 bg-slate-50 border border-slate-200 rounded-xl text-slate-700 focus:outline-none focus:ring-2 focus:ring-[#FFF500]">
             <option value="ALL">Semua Efektivitas</option>
             <option value="Efektif">Efektif</option>
@@ -769,10 +1512,29 @@
             <option value="-">Belum Diisi (-)</option>
           </select>
 
+          <button onclick="syncLiveNow()"
+            class="text-xs py-2 px-3 rounded-xl bg-slate-900 hover:bg-slate-700 text-white font-semibold transition"
+            title="Ambil data terbaru dari spreadsheet; filter tetap dipertahankan">
+            <i class="fa-solid fa-rotate"></i> Refresh Data
+          </button>
+
           <button onclick="resetFilters()" class="text-xs py-2 px-2.5 text-slate-500 hover:text-slate-800 transition">
             <i class="fa-solid fa-filter-circle-xmark"></i> Reset
           </button>
         </div>
+      </div>
+
+      <!-- Indikator Filter Spesifik dari Klik Grafik -->
+      <div id="drilldownBanner"
+        class="hidden flex flex-wrap items-center justify-between gap-2 px-3.5 py-2 rounded-xl bg-amber-50 border border-amber-200 text-xs text-amber-900 no-print">
+        <div class="flex items-center gap-2">
+          <i class="fa-solid fa-bullseye text-amber-600"></i>
+          <span id="drilldownBannerText">Filter grafik aktif</span>
+        </div>
+        <button onclick="clearDrilldownOnly()"
+          class="px-2.5 py-1 rounded-lg bg-white hover:bg-amber-100 border border-amber-200 text-[11px] font-semibold text-amber-800 transition">
+          Tampilkan Semua Baris Unit Ini
+        </button>
       </div>
 
       <!-- Detail Table -->
@@ -923,6 +1685,82 @@
     </div>
   </div>
 
+  <!-- Modal Detail Risiko Peta Risiko (Aktual vs Target) -->
+  <div id="heatmapRiskModal" onclick="if(event.target===this) closeHeatmapModal()"
+    class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden no-print">
+    <div
+      class="bg-white rounded-2xl max-w-2xl w-full max-h-[90vh] flex flex-col shadow-2xl border border-slate-200 overflow-hidden animate-in fade-in duration-200">
+      <div
+        class="p-4 sm:p-5 bg-gradient-to-r from-[#0B0B0C] via-[#1A1A1D] to-[#0B0B0C] text-white flex items-center justify-between border-b-2 border-[#FFF500]">
+        <div class="flex items-center gap-3">
+          <span id="hmModalNo"
+            class="px-2.5 py-1 rounded-lg text-xs font-bold bg-[#FFF500] text-slate-950 shadow-sm">R1</span>
+          <div>
+            <h3 id="hmModalKode" class="font-bold text-sm sm:text-base font-mono">Kode Risiko</h3>
+            <p class="text-xs text-yellow-200/90 font-semibold">Perbandingan Posisi Aktual &amp; Target (RR Itjen 2026)
+            </p>
+          </div>
+        </div>
+        <button onclick="closeHeatmapModal()"
+          class="w-8 h-8 rounded-full bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white flex items-center justify-center transition">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <div class="p-5 overflow-y-auto custom-scrollbar space-y-4 text-xs sm:text-sm">
+        <div>
+          <h4 class="font-bold text-slate-700 uppercase tracking-wider text-[11px] mb-1">Uraian Risiko</h4>
+          <p id="hmModalUraian"
+            class="text-slate-800 bg-slate-50/70 p-3 rounded-xl border border-slate-100 leading-relaxed text-xs sm:text-sm">
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <!-- Aktual -->
+          <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="text-[11px] font-bold uppercase tracking-wider text-slate-600">Kondisi Aktual (Kolom
+                S–V)</span>
+              <span id="hmModalAktLevel" class="px-2 py-0.5 rounded-md text-[10px] font-bold">-</span>
+            </div>
+            <div class="text-xs text-slate-700 space-y-1">
+              <p><span class="text-slate-500">Kemungkinan:</span> <b id="hmModalAktK">-</b></p>
+              <p><span class="text-slate-500">Dampak:</span> <b id="hmModalAktD">-</b></p>
+              <p><span class="text-slate-500">Skor (K × D):</span> <b id="hmModalAktSkor">-</b></p>
+              <p><span class="text-slate-500">Kategori (Kolom V):</span> <b id="hmModalAktKat">-</b></p>
+            </div>
+          </div>
+
+          <!-- Target -->
+          <div class="p-3.5 rounded-xl bg-emerald-50/40 border border-emerald-200 space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-900">Target / Harapan (Kolom
+                AD–AG)</span>
+              <span id="hmModalTgtLevel" class="px-2 py-0.5 rounded-md text-[10px] font-bold">-</span>
+            </div>
+            <div class="text-xs text-slate-700 space-y-1">
+              <p><span class="text-slate-500">Kemungkinan:</span> <b id="hmModalTgtK">-</b></p>
+              <p><span class="text-slate-500">Dampak:</span> <b id="hmModalTgtD">-</b></p>
+              <p><span class="text-slate-500">Skor (K × D):</span> <b id="hmModalTgtSkor">-</b></p>
+              <p><span class="text-slate-500">Kategori (Kolom AG):</span> <b id="hmModalTgtKat">-</b></p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="p-4 bg-slate-50 border-t border-slate-200 flex flex-wrap items-center justify-between gap-2">
+        <button id="hmModalGoRegister" onclick=""
+          class="px-4 py-2 bg-[#FFF500] hover:bg-[#FDE047] text-slate-950 rounded-xl text-xs font-bold transition shadow-sm flex items-center gap-1.5 border border-[#EAB308]/50">
+          <i class="fa-solid fa-table-list"></i> Lihat Pengendalian di Tabel Risiko
+        </button>
+        <button onclick="closeHeatmapModal()"
+          class="px-4 py-2 bg-slate-800 hover:bg-slate-700 text-white rounded-xl text-xs font-semibold transition">
+          Tutup
+        </button>
+      </div>
+    </div>
+  </div>
+
   <!-- Modal Ubah Link Data Spreadsheet -->
   <div id="changeUrlModal"
     class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden no-print">
@@ -1026,11 +1864,43 @@
 
   <!-- SCRIPT LOGIC & REAL-TIME DATA ENGINE -->
   <script>
+    // ===== Dashboard Tab Switcher =====
+    function switchDashTab(tabId) {
+      hmCloseAxisPopover();
+      // Sembunyikan semua panel
+      document.querySelectorAll('.dash-tab-panel').forEach(el => {
+        el.classList.add('hidden');
+      });
+      // Reset semua tombol tab
+      document.querySelectorAll('.dash-tab-btn').forEach(btn => {
+        btn.setAttribute('aria-selected', 'false');
+        btn.classList.remove('bg-[#FFF500]', 'text-slate-900', 'shadow-sm', 'border-[#FFD700]/60');
+        btn.classList.add('text-slate-500');
+      });
+      // Tampilkan panel yang dipilih
+      const panel = document.getElementById(tabId);
+      if (panel) panel.classList.remove('hidden');
+      // Aktifkan tombol yang diklik
+      const btnId = tabId.replace('tab-', 'tabBtn-');
+      const activeBtn = document.getElementById(btnId);
+      if (activeBtn) {
+        activeBtn.setAttribute('aria-selected', 'true');
+        activeBtn.classList.add('bg-[#FFF500]', 'text-slate-900', 'shadow-sm');
+        activeBtn.classList.remove('text-slate-500');
+      }
+      // Resize chart.js agar tampil dengan benar setelah tab berganti
+      setTimeout(() => {
+        Object.values(charts).concat(Object.values(sunCharts)).forEach(c => { if (c && typeof c.resize === 'function') c.resize(); });
+      }, 50);
+    }
+
     const DEFAULT_SHEET_URL = "https://docs.google.com/spreadsheets/d/1IALIKNQBasKoP_-x88Zhc-McVKSTdyt3/edit?gid=40730807#gid=40730807";
     let currentSheetUrl = localStorage.getItem("RISK_DASHBOARD_SHEET_URL") || DEFAULT_SHEET_URL;
     let autoSyncTimer = null;
     let isAutoSyncEnabled = localStorage.getItem("RISK_DASHBOARD_AUTO_SYNC") !== "false";
     let isSyncing = false;
+    let hasLiveData = false;
+    let manualPending = false;
     let appData = null;
     let charts = {};
 
@@ -1056,8 +1926,8 @@
       if (location.hash === '#/apps-script' || /\/apps-script\/?$/.test(location.pathname)) routeFromLocation();
     });
 
-    // Ambil data Google Sheets via JSONP
-    function fetchSheetViaJsonp(sheetUrl) {
+    // Ambil data Google Sheets via JSONP (opsional sheetName untuk membaca tab tertentu seperti 'RR Itjen 2026')
+    function fetchSheetViaJsonp(sheetUrl, sheetName = null) {
       return new Promise((resolve, reject) => {
         const idMatch = sheetUrl.match(/\/spreadsheets\/d\/([a-zA-Z0-9-_]+)/);
         if (!idMatch) {
@@ -1065,13 +1935,18 @@
         }
         const sheetId = idMatch[1];
 
-        // Ambil gid (ID tab sheet)
-        const gidMatch = sheetUrl.match(/gid=([0-9]+)/);
-        const gidParam = gidMatch ? `&gid=${gidMatch[1]}` : '';
+        // Jika sheetName diberikan, pakai ?sheet=...; jika tidak, pakai gid dari URL
+        let sheetParam = '';
+        if (sheetName) {
+          sheetParam = `&sheet=${encodeURIComponent(sheetName)}`;
+        } else {
+          const gidMatch = sheetUrl.match(/gid=([0-9]+)/);
+          sheetParam = gidMatch ? `&gid=${gidMatch[1]}` : '';
+        }
 
         // Nama callback unik untuk mencegah collision
         const cbName = 'gviz_cb_' + Date.now() + '_' + Math.floor(Math.random() * 100000);
-        const scriptUrl = `https://docs.google.com/spreadsheets/d/${sheetId}/gviz/tq?tqx=responseHandler:${cbName}${gidParam}&_cb=${Date.now()}`;
+        const scriptUrl = `https://docs.google.com/spreadsheets/d/${sheetId}/gviz/tq?tqx=responseHandler:${cbName}${sheetParam}&_cb=${Date.now()}`;
 
         let isDone = false;
         const scriptEl = document.createElement('script');
@@ -1121,6 +1996,44 @@
       });
     }
 
+    // Sel gabungan (merge) di Google Sheets hanya mengirim nilai pada baris pertama.
+    // Fungsi ini melengkapi rencana tindak yang kosong, hanya di dalam kode risiko yang sama.
+    function lengkapiRencana(rows) {
+      const perRisiko = new Map();
+      rows.forEach(r => {
+        if (!perRisiko.has(r.no_risiko)) perRisiko.set(r.no_risiko, []);
+        perRisiko.get(r.no_risiko).push(r);
+      });
+
+      const hasil = [];
+      perRisiko.forEach(list => {
+        // PIC yang punya rencana sendiri di risiko ini
+        const punyaRencana = new Set(list.filter(r => r.pic_mitigasi && r.rencana_tindak_pengendalian).map(r => r.pic_mitigasi));
+        const terakhirPic = {};
+        let terakhir = '';
+        list.forEach(r => {
+          const pic = r.pic_mitigasi;
+          if (r.rencana_tindak_pengendalian) {
+            terakhir = r.rencana_tindak_pengendalian;
+            if (pic) { terakhirPic[pic] = terakhir; hasil.push(r); }
+            return;
+          }
+          if (!pic) return;
+          if (!r.baris_isi) { hasil.push(r); return; } // hanya berisi link/kendala/efektivitas
+          // Baris yang hanya berisi nama PIC, padahal rencananya ada di baris lain milik PIC itu
+          const barisKosong = !r.pengendalian_yang_sudah_dilakukan && !r.link_dukung && !r.kendala && r.efektivitas_pengendalian === '-';
+          if (barisKosong && punyaRencana.has(pic)) return;
+          const isi = terakhirPic[pic] || terakhir;
+          if (isi) {
+            r.rencana_tindak_pengendalian = isi;
+            r.rencana_dari_sel_atas = true;
+          }
+          hasil.push(r);
+        });
+      });
+      return hasil;
+    }
+
     // Engine Pembersih Data Google Sheets dari Objek Tabel GViz
     function cleanGvizTable(table, sheetUrl) {
       const cols = table.cols || [];
@@ -1147,6 +2060,8 @@
       let currentEselon2 = null;
       const risksMap = {};
       let flatRecords = [];
+      // Teks penanda kolom pada baris judul, mis. "(1)", "(f)", "(Kolom F)"; bukan isi data
+      const isPlaceholder = v => /^\(\s*(kolom\s*)?[a-z0-9]{1,3}\s*\)$/i.test(v) || /^\(?\s*kolom\s+[a-z]{1,2}\b/i.test(v);
 
       for (let idx = 0; idx < rows.length; idx++) {
         const c = rows[idx].c || [];
@@ -1221,60 +2136,64 @@
           }
         }
 
-        if (currentPic) {
-          if (!risksMap[currentRisk].pic_mitigasi[currentPic]) {
-            risksMap[currentRisk].pic_mitigasi[currentPic] = {
-              pic: currentPic,
-              kategori_eselon2: currentEselon2,
-              status: 'Belum Dilakukan',
-              rencana_tindak_pengendalian: '',
-              rencana_list: [],
-              pengendalian_dilakukan: '',
-              pengendalian_list: [],
-              link_dukung: '',
-              kendala: '',
-              efektivitas: '-'
-            };
-          }
+        if (isPlaceholder(fVal)) fVal = '';
+        if (isPlaceholder(hVal)) hVal = '';
 
-          const target = risksMap[currentRisk].pic_mitigasi[currentPic];
-          if (fVal && !fVal.startsWith('(') && !fVal.match(/kolom/i)) {
-            if (!target.rencana_list.includes(fVal)) {
-              target.rencana_list.push(fVal);
-            }
-            target.rencana_tindak_pengendalian = target.rencana_list.map(x => '• ' + x).join('\n');
-          }
-          if (hVal && !hVal.startsWith('(') && !hVal.match(/kolom/i)) {
-            if (!target.pengendalian_list.includes(hVal)) {
-              target.pengendalian_list.push(hVal);
-            }
-            target.status = 'Sudah Dilakukan';
-            target.pengendalian_dilakukan = target.pengendalian_list.map(x => '• ' + x).join('\n');
-          }
-          if (dukungVal && !target.link_dukung) target.link_dukung = dukungVal;
-          if (kendalaVal && !target.kendala) target.kendala = kendalaVal;
-          if (efekVal && efekVal !== '#REF!' && efekVal !== '-') {
-            target.efektivitas = efekVal;
-          }
-
-          // Simpan ke flatRecords per-row individual (dijabarkan per baris rencana/pengendalian)
-          if ((fVal || hVal || picVal) && !fVal.startsWith('(') && !hVal.startsWith('(')) {
-            flatRecords.push({
-              no_risiko: risksMap[currentRisk].no,
-              kode_risiko: risksMap[currentRisk].kode_risiko,
-              uraian_risiko: risksMap[currentRisk].uraian_risiko || '',
-              pic_mitigasi: currentPic,
-              kategori_eselon2: currentEselon2,
-              status_pengendalian: statusVal || (hVal ? 'Sudah Dilakukan' : 'Belum Dilakukan'),
-              rencana_tindak_pengendalian: fVal,
-              pengendalian_yang_sudah_dilakukan: hVal,
-              efektivitas_pengendalian: (efekVal && efekVal !== '#REF!' && efekVal !== '-') ? efekVal : '-',
-              link_dukung: dukungVal,
-              kendala: kendalaVal
-            });
-          }
+        // Simpan per baris; rencana tindak dilengkapi setelah semua baris terbaca
+        const barisIsi = Boolean(fVal || hVal || picVal);
+        const adaTambahan = Boolean(dukungVal || kendalaVal || (efekVal && efekVal !== '#REF!' && efekVal !== '-'));
+        if (barisIsi || (currentPic && adaTambahan)) {
+          flatRecords.push({
+            no_risiko: risksMap[currentRisk].no,
+            kode_risiko: risksMap[currentRisk].kode_risiko,
+            uraian_risiko: risksMap[currentRisk].uraian_risiko || '',
+            pic_mitigasi: currentPic,
+            kategori_eselon2: currentEselon2,
+            status_pengendalian: statusVal || (hVal ? 'Sudah Dilakukan' : 'Belum Dilakukan'),
+            rencana_tindak_pengendalian: fVal,
+            rencana_dari_sel_atas: false,
+            baris_isi: barisIsi,
+            pengendalian_yang_sudah_dilakukan: hVal,
+            efektivitas_pengendalian: (efekVal && efekVal !== '#REF!' && efekVal !== '-') ? efekVal : '-',
+            link_dukung: dukungVal,
+            kendala: kendalaVal
+          });
         }
       }
+
+      flatRecords = lengkapiRencana(flatRecords);
+
+      // Rekap per titik mitigasi (risiko x PIC) dari baris yang sudah lengkap
+      flatRecords.forEach(row => {
+        const mitigasi = risksMap[row.no_risiko].pic_mitigasi;
+        const target = mitigasi[row.pic_mitigasi] || (mitigasi[row.pic_mitigasi] = {
+          pic: row.pic_mitigasi,
+          kategori_eselon2: row.kategori_eselon2,
+          status: 'Belum Dilakukan',
+          rencana_tindak_pengendalian: '',
+          rencana_list: [],
+          pengendalian_dilakukan: '',
+          pengendalian_list: [],
+          link_dukung: '',
+          kendala: '',
+          efektivitas: '-'
+        });
+        const f = row.rencana_tindak_pengendalian;
+        const h = row.pengendalian_yang_sudah_dilakukan;
+        if (f && !target.rencana_list.includes(f)) {
+          target.rencana_list.push(f);
+          target.rencana_tindak_pengendalian = target.rencana_list.map(x => '• ' + x).join('\n');
+        }
+        if (h) {
+          if (!target.pengendalian_list.includes(h)) target.pengendalian_list.push(h);
+          target.status = 'Sudah Dilakukan';
+          target.pengendalian_dilakukan = target.pengendalian_list.map(x => '• ' + x).join('\n');
+        }
+        if (row.link_dukung && !target.link_dukung) target.link_dukung = row.link_dukung;
+        if (row.kendala && !target.kendala) target.kendala = row.kendala;
+        if (row.efektivitas_pengendalian !== '-') target.efektivitas = row.efektivitas_pengendalian;
+      });
+      flatRecords = flatRecords.filter(r => r.baris_isi);
 
       const sortedKeys = Object.keys(risksMap).sort((a, b) => {
         const numA = parseInt(a.replace(/\D/g, '') || 0);
@@ -1367,9 +2286,80 @@
       };
     }
 
+    function parseLevelNum(val) {
+      if (val === null || val === undefined || val === '') return null;
+      if (typeof val === 'number') {
+        const n = Math.round(val);
+        return (n >= 1 && n <= 5) ? n : null;
+      }
+      const m = String(val).trim().match(/^(\d)/);
+      if (m) {
+        const n = parseInt(m[1], 10);
+        return (n >= 1 && n <= 5) ? n : null;
+      }
+      return null;
+    }
+
+    // Pembersih data Peta Risiko dari sheet 'RR Itjen 2026' (Aktual: S-V, Target: AD-AG)
+    function cleanRRItjenTable(table) {
+      if (!table || !table.cols || !table.rows) return [];
+      const colById = {};
+      table.cols.forEach((c, idx) => { if (c && c.id) colById[c.id] = idx; });
+      const idxOf = (id, fallback) => (colById[id] !== undefined ? colById[id] : fallback);
+
+      const iH = idxOf('H', 7);
+      const iI = idxOf('I', 8);
+      const iJ = idxOf('J', 9);
+      const iS = idxOf('S', 18);
+      const iT = idxOf('T', 19);
+      const iU = idxOf('U', 20);
+      const iV = idxOf('V', 21);
+      const iAD = idxOf('AD', 29);
+      const iAE = idxOf('AE', 30);
+      const iAF = idxOf('AF', 31);
+      const iAG = idxOf('AG', 32);
+
+      const items = [];
+      for (const row of table.rows) {
+        const c = row.c || [];
+        const raw = (i) => (i < c.length && c[i] && c[i].v !== null && c[i].v !== undefined) ? c[i].v : '';
+        const txt = (i) => String(raw(i)).replace(/[\r\n]+/g, ' ').replace(/\s+/g, ' ').trim();
+
+        let noVal = txt(iI).toUpperCase();
+        if (!/^R\d+$/.test(noVal)) continue;
+
+        const kodeVal = txt(iH);
+        const uraianVal = txt(iJ);
+        const sVal = txt(iS), tVal = txt(iT), vVal = txt(iV);
+        const uRaw = raw(iU);
+        const adVal = txt(iAD), aeVal = txt(iAE), agVal = txt(iAG);
+        const afRaw = raw(iAF);
+
+        const akK = parseLevelNum(sVal), akD = parseLevelNum(tVal);
+        const tgK = parseLevelNum(adVal), tgD = parseLevelNum(aeVal);
+        const akSkor = (typeof uRaw === 'number') ? Math.round(uRaw) : (akK && akD ? akK * akD : null);
+        const tgSkor = (typeof afRaw === 'number') ? Math.round(afRaw) : (tgK && tgD ? tgK * tgD : null);
+
+        items.push({
+          no: noVal,
+          kode_risiko: kodeVal,
+          uraian_risiko: uraianVal,
+          aktual: { k: akK, k_label: sVal, d: akD, d_label: tVal, skor: akSkor, kategori: vVal },
+          target: { k: tgK, k_label: adVal, d: tgD, d_label: aeVal, skor: tgSkor, kategori: agVal }
+        });
+      }
+      items.sort((a, b) => (parseInt(a.no.replace(/\D/g, ''), 10) || 0) - (parseInt(b.no.replace(/\D/g, ''), 10) || 0));
+      return items;
+    }
+
     // Engine Sinkronisasi Real-Time dari Google Sheets (JSONP Mode)
     async function syncFromGoogleSheets(sheetUrl, isManualUserAction = false) {
-      if (isSyncing) return;
+      // Sinkronisasi latar tidak berjalan di luar Dashboard & Grafik (kecuali pemuatan data live pertama)
+      if (!isManualUserAction && hasLiveData && !isDashboardActive()) return;
+      if (isSyncing) {
+        if (isManualUserAction) { manualPending = true; showToast("Sinkronisasi sedang berjalan, data segera diperbarui", true); }
+        return;
+      }
       isSyncing = true;
 
       const badge = document.getElementById("liveStatusBadge");
@@ -1385,26 +2375,39 @@
       }
 
       try {
-        // Ambil data via JSONP (Bypass batasan CORS lokal file://)
-        const table = await fetchSheetViaJsonp(sheetUrl);
+        // Ambil data utama & sheet RR Itjen 2026 secara paralel via JSONP
+        const [table, rrTable] = await Promise.all([
+          fetchSheetViaJsonp(sheetUrl),
+          fetchSheetViaJsonp(sheetUrl, 'RR Itjen 2026').catch(() => null)
+        ]);
         const parsedData = cleanGvizTable(table, sheetUrl);
 
         if (!parsedData || parsedData.risks.length === 0) {
           throw new Error("Tidak ditemukan baris data risiko pada sheet. Periksa struktur kolom.");
         }
 
+        const parsedPeta = rrTable ? cleanRRItjenTable(rrTable) : [];
+        parsedData.peta_risiko = parsedPeta.length
+          ? parsedPeta
+          : ((appData && appData.peta_risiko) || (window.RISK_DATA && window.RISK_DATA.peta_risiko) || []);
+
+        // Pengguna pindah ke tabel saat sinkronisasi latar berjalan: jangan ubah tampilannya
+        if (!isManualUserAction && !manualPending && hasLiveData && !isDashboardActive()) {
+          updateSyncBadge();
+          return false;
+        }
+        isManualUserAction = isManualUserAction || manualPending;
+
         // Berhasil memproses data!
         appData = parsedData;
+        hasLiveData = true;
         renderDashboard();
 
         const now = new Date();
         const timeStr = now.toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit', second: '2-digit' }) + ' WIB';
         if (lastUpdateEl) lastUpdateEl.textContent = `Terakhir diperbarui: ${timeStr} (Live Google Sheets)`;
 
-        if (badge) {
-          badge.className = "inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30";
-          badge.innerHTML = `<span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span> Live Sinkronisasi Aktif`;
-        }
+        updateSyncBadge();
 
         if (isManualUserAction) {
           showToast(`Berhasil disinkronkan langsung dari Google Sheets (${timeStr})`, true);
@@ -1430,9 +2433,89 @@
         return false;
       } finally {
         isSyncing = false;
+        manualPending = false;
         if (btnSync) btnSync.innerHTML = `<i class="fa-solid fa-rotate text-[10px]"></i> Sinkronkan Sekarang`;
         if (btnRefresh) btnRefresh.innerHTML = `<i class="fa-solid fa-arrows-rotate"></i><span>Sinkronkan</span>`;
       }
+    }
+
+    // ---------- Layar penuh (keluar dengan Esc) ----------
+    function toggleFullscreen() {
+      const el = document.documentElement;
+      if (document.fullscreenElement) {
+        document.exitFullscreen();
+      } else if (el.requestFullscreen) {
+        el.requestFullscreen().then(() => showToast('Layar penuh aktif. Tekan Esc untuk keluar.', true)).catch(() => showToast('Browser menolak mode layar penuh', false));
+      }
+    }
+
+    function syncFullscreenButton() {
+      const aktif = Boolean(document.fullscreenElement);
+      const ikon = document.getElementById('iconFullscreen');
+      const teks = document.getElementById('textFullscreen');
+      if (ikon) ikon.className = `fa-solid ${aktif ? 'fa-compress' : 'fa-expand'}`;
+      if (teks) teks.textContent = aktif ? 'Keluar (Esc)' : 'Layar Penuh';
+      // Ukuran grafik & peta menyesuaikan lebar baru
+      setTimeout(() => {
+        Object.values(charts).concat(Object.values(sunCharts)).forEach(c => c && c.resize && c.resize());
+        hmLayout();
+        if (hmFocusNo) { hmCancelAnimation(); applyHmFocus(false); }
+      }, 150);
+    }
+
+    document.addEventListener('fullscreenchange', syncFullscreenButton);
+    document.addEventListener('DOMContentLoaded', () => {
+      if (!document.fullscreenEnabled) {
+        const tombol = document.getElementById('btnFullscreen');
+        if (tombol) tombol.style.display = 'none';
+      }
+    });
+
+    // ---------- Cetak PDF: satu dokumen berisi Dashboard + 3 tab ----------
+    function siapkanCetak() {
+      if (document.body.classList.contains('print-all')) return;
+      hmCloseAxisPopover();
+      document.body.classList.add('print-all');
+      const meta = document.getElementById('printMeta');
+      const diperbarui = (document.getElementById('lastUpdatedText') || {}).textContent || '';
+      if (meta) meta.textContent = `Dicetak ${new Date().toLocaleString('id-ID', { dateStyle: 'long', timeStyle: 'short' })} • ${diperbarui.replace(/^Terakhir diperbarui:\s*/, 'Data per ')}`;
+      // Panel sudah tampil dengan lebar cetak: ukur ulang grafik dan peta sebelum dicetak
+      Object.values(charts).concat(Object.values(sunCharts)).forEach(c => { if (c && c.resize) { c.resize(); c.update('none'); } });
+      hmLayout();
+      if (hmFocusNo) { hmCancelAnimation(); applyHmFocus(false); }
+    }
+
+    function selesaiCetak() {
+      if (!document.body.classList.contains('print-all')) return;
+      document.body.classList.remove('print-all');
+      Object.values(charts).concat(Object.values(sunCharts)).forEach(c => { if (c && c.resize) c.resize(); });
+      hmLayout();
+      if (hmFocusNo) { hmCancelAnimation(); applyHmFocus(false); }
+    }
+
+    function cetakLaporan() {
+      clearHmFocus();
+      siapkanCetak();
+      setTimeout(() => window.print(), 250);
+    }
+
+    window.addEventListener('beforeprint', siapkanCetak);
+    window.addEventListener('afterprint', selesaiCetak);
+
+    function isDashboardActive() {
+      const el = document.getElementById("view-dashboard");
+      return Boolean(el) && !el.classList.contains("hidden");
+    }
+
+    function updateSyncBadge() {
+      const badge = document.getElementById("liveStatusBadge");
+      if (!badge || !hasLiveData) return;
+      const aktif = isAutoSyncEnabled && isDashboardActive();
+      const teks = aktif ? 'Live Sinkronisasi Aktif'
+        : (isDashboardActive() ? 'Auto-Sync Nonaktif' : 'Auto-Sync Dijeda (refresh manual)');
+      badge.className = "inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-semibold border " +
+        (aktif ? "bg-emerald-500/20 text-emerald-300 border-emerald-500/30" : "bg-sky-500/20 text-sky-300 border-sky-500/30");
+      badge.innerHTML = `<span class="w-2 h-2 rounded-full ${aktif ? 'bg-emerald-400 animate-pulse' : 'bg-sky-400'}"></span> ${teks}`;
     }
 
     function syncLiveNow() {
@@ -1452,7 +2535,8 @@
       isAutoSyncEnabled = enabled;
       localStorage.setItem("RISK_DASHBOARD_AUTO_SYNC", enabled ? "true" : "false");
       initAutoSync();
-      showToast(enabled ? "Auto-Sync Real-Time diaktifkan (tiap 60 detik)" : "Auto-Sync Real-Time dinonaktifkan", true);
+      updateSyncBadge();
+      showToast(enabled ? "Auto-Sync Dashboard & Grafik diaktifkan (tiap 60 detik)" : "Auto-Sync Dashboard & Grafik dinonaktifkan", true);
     }
 
     function openChangeUrlModal() {
@@ -1568,6 +2652,8 @@
     const NAV_ACTIVE = "sidebar-nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl transition text-[#FFF500] bg-white/10 border border-[#FFF500]/60 shadow-sm shadow-[#FFF500]/10 text-left font-semibold";
 
     function switchView(viewId) {
+      const dariLuarDashboard = !isDashboardActive();
+      hmCloseAxisPopover();
       document.querySelectorAll('.view-content').forEach(el => el.classList.add('hidden'));
       const target = document.getElementById(viewId);
       if (target) target.classList.remove('hidden');
@@ -1590,6 +2676,12 @@
       }
 
       if (viewId === 'view-dashboard') Object.values(charts).forEach(c => c && c.resize());
+
+      updateSyncBadge();
+      // Kembali ke Dashboard: langsung ambil data terbaru
+      if (viewId === 'view-dashboard' && dariLuarDashboard && isAutoSyncEnabled) {
+        syncFromGoogleSheets(currentSheetUrl, false);
+      }
     }
 
     // Routing: buka halaman Apps Script bila URL berupa #/apps-script atau /apps-script
@@ -1608,8 +2700,11 @@
       amber: '#F59E0B', amberLight: '#FBBF24', amberDark: '#D97706',
       blue: '#0284C7', blueLight: '#38BDF8',
       coral: '#E11D48', coralLight: '#FB7185',
+      green: '#16A34A', greenLight: '#22C55E', greenDark: '#15803D',
+      red: '#DC2626', redLight: '#EF4444',
       slate: '#CBD5E1', slateDark: '#94A3B8'
     };
+    let drilldownFilter = { titikStatus: null, onlyRencanaItems: false, label: '' };
     const FONT = "'Plus Jakarta Sans', sans-serif";
     if (window.Chart) {
       Chart.defaults.font.family = FONT;
@@ -1757,8 +2852,9 @@
 
       renderHighlights(s);
       renderCharts(s);
+      renderRiskHeatmaps();
       renderMatrixTable();
-      renderDetailTable(appData.flat_records);
+      applyFilters(); // pertahankan pencarian, filter, dan klik grafik yang sedang aktif
     }
 
     function renderHighlights(s) {
@@ -1796,7 +2892,7 @@
 
     // =====================================================================
     // GRAFIK (Chart.js, mengikuti data sinkronisasi langsung)
-    // Tema: navy solid + amber, bar membulat, label persen berwarna di ujung bar
+    // Tema: navy solid + amber, bar kotak ala Power BI
     // =====================================================================
     const bgPlugin = {
       id: 'bgWhite',
@@ -1832,9 +2928,13 @@
           if (ds.hideInside || !chart.isDatasetVisible(i)) return;
           chart.getDatasetMeta(i).data.forEach((bar, idx) => {
             const v = ds.data[idx];
-            if (!v || Math.abs(bar.x - bar.base) < 30) return;
+            if (!v) return;
+            const txt = ds.isPercentage ? `${Math.round(v)}%` : String(v);
+            const segW = Math.abs(bar.x - bar.base);
+            const minW = ds.isPercentage ? (ctx.measureText(txt).width + 8) : (ctx.measureText(txt).width + 3);
+            if (segW < minW) return;
             ctx.fillStyle = ds.insideColor || '#fff';
-            ctx.fillText(ds.isPercentage ? `${Math.round(v)}%` : v, (bar.x + bar.base) / 2, bar.y);
+            ctx.fillText(txt, (bar.x + bar.base) / 2, bar.y);
           });
         });
         ctx.restore();
@@ -1859,8 +2959,9 @@
               y = chart.getDatasetMeta(i).data[idx].y;
             });
             if (y === null) continue;
+            const anchorVal = scales.x.max === 100 && total === 0 ? 100 : total;
             ctx.fillStyle = getColor(idx);
-            ctx.fillText(getText(idx), scales.x.getPixelForValue(total) + 10, y);
+            ctx.fillText(getText(idx), scales.x.getPixelForValue(anchorVal) + 8, y);
           }
           ctx.restore();
         }
@@ -1918,12 +3019,8 @@
         stacked: true, beginAtZero: true, min: 0, max: 100, grid: gridCfg, border: { display: false },
         ticks: { callback: v => v + '%', stepSize: 20, font: tickFont, color: PAL.muted }
       };
-      const first = { topLeft: 10, bottomLeft: 10, topRight: 2, bottomRight: 2 };
-      const last = { topLeft: 2, bottomLeft: 2, topRight: 10, bottomRight: 10 };
-      const bar = (th, radius) => ({ borderRadius: radius, borderSkipped: false, borderColor: '#fff', borderWidth: 2.5, barThickness: th });
-      const rag = v => v >= 80 ? PAL.navy : v >= 50 ? PAL.amber : PAL.coral;
-      const ragText = v => v >= 80 ? PAL.navy : v >= 50 ? PAL.amberDark : PAL.coral;
-
+      // Bar kotak ala Power BI: sudut siku, segmen menyatu tanpa garis pemisah
+      const bar = th => ({ borderRadius: 0, borderWidth: 0, barThickness: th });
       // ---------- 1. Status titik mitigasi per unit Eselon II (lengkap / on progress / belum) ----------
       const unitEl = document.getElementById("chartUnit");
       if (unitEl) {
@@ -1932,31 +3029,32 @@
         const pg = keys.map(u => s.perUnit[u].progress);
         const bl = keys.map(u => s.perUnit[u].belum);
         const tot = keys.map((u, i) => lk[i] + pg[i] + bl[i]);
-        const pct = keys.map((u, i) => fmtPct(lk[i], tot[i]));
-        // sudut membulat hanya di ujung kiri segmen pertama dan ujung kanan segmen terakhir yang bernilai
-        const seg = di => ctx => {
-          const i = ctx.dataIndex, v = ctx.chart.data.datasets.map(d => d.data[i] || 0);
-          const f = v.findIndex(x => x > 0), l = v.length - 1 - [...v].reverse().findIndex(x => x > 0);
-          const L = di === f ? 10 : 2, R = di === l ? 10 : 2;
-          return { topLeft: L, bottomLeft: L, topRight: R, bottomRight: R };
-        };
 
         charts.unit = new Chart(unitEl.getContext("2d"), {
           type: 'bar',
-          plugins: [bgPlugin, insideLabels, endLabelPlugin(idx => `${fmtId(pct[idx])}%`, idx => ragText(pct[idx]))],
+          plugins: [bgPlugin, insideLabels],
           data: {
             labels: keys.map(shortUnit),
             datasets: [
-              { label: 'Lengkap', data: lk, legendColor: PAL.navy, backgroundColor: PAL.navy, hoverBackgroundColor: PAL.navyLight, insideColor: '#fff', ...bar(34, seg(0)) },
-              { label: 'On progress', data: pg, legendColor: PAL.amber, backgroundColor: PAL.amber, hoverBackgroundColor: PAL.amberLight, insideColor: '#fff', ...bar(34, seg(1)) },
-              { label: 'Belum sama sekali', data: bl, legendColor: PAL.slate, backgroundColor: PAL.slate, hoverBackgroundColor: PAL.slateDark, insideColor: PAL.text, ...bar(34, seg(2)) }
+              { label: 'Lengkap', data: lk, legendColor: PAL.navy, backgroundColor: PAL.navy, hoverBackgroundColor: PAL.navyLight, insideColor: '#fff', ...bar(34) },
+              { label: 'On progress', data: pg, legendColor: PAL.amber, backgroundColor: PAL.amber, hoverBackgroundColor: PAL.amberLight, insideColor: '#fff', ...bar(34) },
+              { label: 'Belum sama sekali', data: bl, legendColor: PAL.slate, backgroundColor: PAL.slate, hoverBackgroundColor: PAL.slateDark, insideColor: PAL.text, ...bar(34) }
             ]
           },
           options: {
             indexAxis: 'y', responsive: true, maintainAspectRatio: false,
-            layout: { padding: { right: 48 } },
+            layout: { padding: { right: 8 } },
+            interaction: { mode: 'nearest', intersect: true },
             onClick: (e, els) => {
-              if (els && els.length) filterByIrat(keys[els[0].index] === 'Sekretariat Inspektorat Jenderal' ? 'SIJ' : keys[els[0].index]);
+              if (!els || !els.length) return;
+              const hit = els[0];
+              const unitKey = keys[hit.index];
+              const picVal = unitKey === 'Sekretariat Inspektorat Jenderal' ? 'SIJ' : unitKey;
+              const tStatus = ['lengkap', 'progress', 'belum'][hit.datasetIndex];
+              filterByIrat(picVal, {
+                titikStatus: tStatus,
+                label: `Capaian Unit: ${shortUnit(unitKey)} • Status titik "${STATUS_LABEL[tStatus]}"`
+              });
             },
             onHover: hover,
             plugins: {
@@ -1964,9 +3062,10 @@
               tooltip: {
                 ...tooltipCfg,
                 callbacks: {
+                  label: c => ` ${c.dataset.label}: ${c.raw} titik (${fmtId(fmtPct(c.raw, tot[c.dataIndex]))}%)`,
                   afterBody: ctx => {
                     const i = ctx[0].dataIndex;
-                    const lines = [`Lengkap: ${fmtId(pct[i])}% dari ${tot[i]} titik`];
+                    const lines = [`Total: ${tot[i]} titik`];
                     if (keys[i] === 'Sekretariat Inspektorat Jenderal') {
                       Object.entries(s.perPicTitik).filter(([k]) => k.includes('SIJ'))
                         .forEach(([k, v]) => lines.push(`${k}: ${v.lengkap} lengkap, ${v.progress} on progress, ${v.belum} belum`));
@@ -2050,27 +3149,43 @@
         const sisa = pics.map((p, i) => tot[i] - sud[i]);
         const pct = pics.map((p, i) => fmtPct(sud[i], tot[i]));
         const pctSisa = pics.map((p, i) => tot[i] > 0 ? Math.max(0, Math.round((100 - pct[i]) * 10) / 10) : 0);
+        const renColor = v => v >= 50 ? PAL.green : PAL.red;
+        const renHover = v => v >= 50 ? PAL.greenLight : PAL.redLight;
+        const renText = v => v >= 50 ? PAL.greenDark : PAL.red;
 
         charts.rencana = new Chart(renEl.getContext("2d"), {
           type: 'bar',
-          plugins: [bgPlugin, insideLabels, endLabelPlugin(idx => `${sud[idx]}/${tot[idx]}`, idx => ragText(pct[idx]))],
+          plugins: [bgPlugin, insideLabels, endLabelPlugin(idx => `${sud[idx]}/${tot[idx]}`, idx => renText(pct[idx]))],
           data: {
             labels: pics,
             datasets: [
               {
-                label: 'Terealisasi', data: pct, isPercentage: true, totalCount: sud.reduce((a, b) => a + b, 0), legendColor: PAL.navy,
-                backgroundColor: ctx => rag(pct[ctx.dataIndex]), insideColor: '#fff', ...bar(26, first)
+                label: 'Terealisasi', data: pct, isPercentage: true, totalCount: sud.reduce((a, b) => a + b, 0), legendColor: PAL.green,
+                backgroundColor: ctx => renColor(pct[ctx.dataIndex]),
+                hoverBackgroundColor: ctx => renHover(pct[ctx.dataIndex]),
+                insideColor: '#fff', ...bar(26)
               },
               {
                 label: 'Belum terealisasi', data: pctSisa, isPercentage: true, totalCount: sisa.reduce((a, b) => a + b, 0), legendColor: PAL.track,
-                backgroundColor: PAL.track, hoverBackgroundColor: PAL.slate, insideColor: PAL.muted, ...bar(26, last)
+                backgroundColor: PAL.track, hoverBackgroundColor: PAL.slate, insideColor: PAL.muted, ...bar(26)
               }
             ]
           },
           options: {
             indexAxis: 'y', responsive: true, maintainAspectRatio: false,
-            layout: { padding: { right: 40 } },
-            onClick: (e, els) => { if (els && els.length) filterByIrat(pics[els[0].index]); },
+            layout: { padding: { right: 64 } },
+            interaction: { mode: 'nearest', intersect: true },
+            onClick: (e, els) => {
+              if (!els || !els.length) return;
+              const hit = els[0];
+              const picName = pics[hit.index];
+              const statusVal = hit.datasetIndex === 0 ? 'Sudah Dilakukan' : 'Belum Dilakukan';
+              filterByIrat(picName, {
+                status: statusVal,
+                onlyRencanaItems: true,
+                label: `Realisasi Rencana Tindak: ${picName} • ${statusVal}`
+              });
+            },
             onHover: hover,
             plugins: {
               legend: { display: false },
@@ -2090,9 +3205,8 @@
           }
         });
         buildStaticLegend('legendRencana', [
-          { color: PAL.navy, label: '80% atau lebih' },
-          { color: PAL.amber, label: '50 sampai 79%' },
-          { color: PAL.coral, label: 'Di bawah 50%' },
+          { color: PAL.green, label: '50% atau lebih' },
+          { color: PAL.red, label: 'Di bawah 50%' },
           { color: PAL.track, label: 'Belum terealisasi' }
         ]);
       }
@@ -2109,8 +3223,8 @@
         const pEf = P(dEf), pCu = P(dCu), pKe = P(dKe);
         const pBe = pics.map((p, i) => dBe[i] > 0 ? Math.max(0, Math.round((100 - pEf[i] - pCu[i] - pKe[i]) * 10) / 10) : 0);
         const sum = a => a.reduce((x, y) => x + y, 0);
-        const mk = (label, data, raw, color, hov, radius, extra = {}) =>
-          ({ label, data, rawCount: raw, totalCount: sum(raw), isPercentage: true, legendColor: color, backgroundColor: color, hoverBackgroundColor: hov, ...bar(22, radius), ...extra });
+        const mk = (label, data, raw, color, hov, extra = {}) =>
+          ({ label, data, rawCount: raw, totalCount: sum(raw), isPercentage: true, legendColor: color, backgroundColor: color, hoverBackgroundColor: hov, ...bar(22), ...extra });
 
         charts.efekPic = new Chart(epEl.getContext("2d"), {
           type: 'bar',
@@ -2118,16 +3232,27 @@
           data: {
             labels: pics,
             datasets: [
-              mk('Efektif', pEf, dEf, PAL.navy, PAL.navyLight, first),
-              mk('Cukup Efektif', pCu, dCu, PAL.blue, PAL.blueLight, 0),
-              mk('Kelemahan Material', pKe, dKe, PAL.coral, PAL.coralLight, 0),
-              mk('Belum dinilai', pBe, dBe, PAL.slate, PAL.slateDark, last, { insideColor: PAL.muted })
+              mk('Efektif', pEf, dEf, PAL.navy, PAL.navyLight),
+              mk('Cukup Efektif', pCu, dCu, PAL.blue, PAL.blueLight),
+              mk('Kelemahan Material', pKe, dKe, PAL.coral, PAL.coralLight),
+              mk('Belum dinilai', pBe, dBe, PAL.slate, PAL.slateDark, { insideColor: PAL.muted })
             ]
           },
           options: {
             indexAxis: 'y', responsive: true, maintainAspectRatio: false,
-            layout: { padding: { right: 40 } },
-            onClick: (e, els) => { if (els && els.length) filterByIrat(pics[els[0].index]); },
+            layout: { padding: { right: 64 } },
+            interaction: { mode: 'nearest', intersect: true },
+            onClick: (e, els) => {
+              if (!els || !els.length) return;
+              const hit = els[0];
+              const picName = pics[hit.index];
+              const efekVal = ['Efektif', 'Cukup Efektif', 'Kelemahan Material', '-'][hit.datasetIndex];
+              const efekLabel = efekVal === '-' ? 'Belum dinilai' : efekVal;
+              filterByIrat(picName, {
+                efek: efekVal,
+                label: `Efektivitas: ${picName} • ${efekLabel}`
+              });
+            },
             onHover: hover,
             plugins: {
               legend: { display: false },
@@ -2149,12 +3274,828 @@
       }
     }
 
-    function filterByIrat(picName) {
+    // =====================================================================
+    // PETA RISIKO (2 HEATMAP 5x5: AKTUAL & TARGET DARI SHEET RR ITJEN 2026)
+    // =====================================================================
+    const HM_K_LABELS = {
+      5: 'Hampir Pasti Terjadi',
+      4: 'Sering Terjadi',
+      3: 'Kadang Terjadi',
+      2: 'Jarang Terjadi',
+      1: 'Hampir Tidak Pernah Terjadi'
+    };
+    const HM_D_LABELS = {
+      1: 'Tidak Signifikan',
+      2: 'Minor',
+      3: 'Moderat',
+      4: 'Signifikan',
+      5: 'Sangat Signifikan'
+    };
+    const HM_LEVELS = {
+      VH: { key: 'VH', label: 'Sangat Tinggi / Very High', short: 'Very High', bg: '#FF0000', fg: '#FFFFFF', pillBg: 'bg-rose-100 text-rose-800 border-rose-200' },
+      H: { key: 'H', label: 'Tinggi / High', short: 'High', bg: '#FFC000', fg: '#0F172A', pillBg: 'bg-orange-100 text-orange-800 border-orange-200' },
+      M: { key: 'M', label: 'Sedang / Medium', short: 'Medium', bg: '#FFFF00', fg: '#0F172A', pillBg: 'bg-yellow-100 text-yellow-900 border-yellow-300' },
+      L: { key: 'L', label: 'Rendah / Low', short: 'Low', bg: '#00B050', fg: '#0F172A', pillBg: 'bg-emerald-100 text-emerald-800 border-emerald-200' },
+      VL: { key: 'VL', label: 'Sangat Rendah / Very Low', short: 'Very Low', bg: '#0070C0', fg: '#FFFFFF', pillBg: 'bg-sky-100 text-sky-800 border-sky-200' }
+    };
+    const HM_CELL_MAP = {
+      5: ['L', 'H', 'VH', 'VH', 'VH'],
+      4: ['L', 'M', 'H', 'VH', 'VH'],
+      3: ['L', 'M', 'M', 'H', 'VH'],
+      2: ['VL', 'L', 'M', 'M', 'H'],
+      1: ['VL', 'VL', 'L', 'L', 'L']
+    };
+
+    function hmCellLevel(k, d) {
+      const key = (HM_CELL_MAP[k] && HM_CELL_MAP[k][d - 1]) || 'M';
+      return HM_LEVELS[key];
+    }
+
+    function hmResolveCoords(side) {
+      if (!side) return null;
+      if (side.k >= 1 && side.k <= 5 && side.d >= 1 && side.d <= 5) {
+        return { k: side.k, d: side.d };
+      }
+      const kat = (side.kategori || '').toLowerCase();
+      if (kat.includes('unacceptable')) return { k: 4, d: 4 };
+      if (kat.includes('issue')) return { k: 3, d: 4 };
+      if (kat.includes('supplementary')) return { k: 3, d: 3 };
+      if (kat.includes('acceptable')) return { k: 1, d: 2 };
+      return null;
+    }
+
+    function hmBuildGridData(items, mode) {
+      const cells = {};
+      const levelCounts = { VH: 0, H: 0, M: 0, L: 0, VL: 0 };
+      for (let k = 1; k <= 5; k++) {
+        for (let d = 1; d <= 5; d++) cells[`${k}_${d}`] = [];
+      }
+      (items || []).forEach(item => {
+        const side = item[mode];
+        const coords = hmResolveCoords(side);
+        if (!coords) return;
+        const lvl = hmCellLevel(coords.k, coords.d);
+        levelCounts[lvl.key]++;
+        cells[`${coords.k}_${coords.d}`].push(item);
+      });
+      return { cells, levelCounts };
+    }
+
+    function highlightRiskPair(riskNo, active) {
+      document.querySelectorAll(`.hm-pill[data-risk="${riskNo}"]`).forEach(el => {
+        el.classList.toggle('is-linked', active);
+      });
+    }
+
+    function renderSingleHeatmap(containerId, items, mode) {
+      const container = document.getElementById(containerId);
+      if (!container) return;
+
+      if (!items || !items.length) {
+        container.innerHTML = `<div class="p-8 text-center text-xs text-slate-400 bg-slate-50 rounded-xl border border-slate-200">Data Peta Risiko (sheet <b>RR Itjen 2026</b>) belum tersedia.</div>`;
+        return;
+      }
+
+      const { cells } = hmBuildGridData(items, mode);
+      const axis = (type, n, label) =>
+        `<button type="button" class="hm-axis hm-axis-${type}" data-axis="${type}" data-level="${n}" data-mode="${mode}"
+          aria-label="Level ${type === 'y' ? 'Kemungkinan' : 'Dampak'} ${n}: ${esc(label)}">${n}</button>`;
+
+      let html = `<div class="hm-grid-shell" data-mode="${mode}"><div class="hm-y-title">Level Kemungkinan</div>`;
+      // Baris 5 -> 1 (Kemungkinan)
+      for (let k = 5; k >= 1; k--) {
+        html += axis('y', k, HM_K_LABELS[k]);
+        for (let d = 1; d <= 5; d++) {
+          const lv = hmCellLevel(k, d);
+          const list = cells[`${k}_${d}`];
+          const pills = list.map(it => {
+            const side = it[mode] || {};
+            const tip = `${esc(it.no)} (${esc(it.kode_risiko)})&#10;${esc(it.uraian_risiko)}&#10;Skor: ${esc(side.skor ?? (k * d))} • ${esc(lv.short)}`;
+            return `<button type="button" class="hm-pill" data-risk="${esc(it.no)}"
+              title="${tip}"
+              onmouseenter="highlightRiskPair('${esc(it.no)}', true)"
+              onmouseleave="highlightRiskPair('${esc(it.no)}', false)"
+              onclick="focusRisk('${esc(it.no)}', '${mode}')">${esc(it.no)}</button>`;
+          }).join('');
+
+          html += `
+            <div class="hm-cell" data-cell="${k}_${d}" style="background:${lv.bg};color:${lv.fg}">
+              <div class="hm-cell-head">
+                <span>${k * d}</span>
+                ${list.length ? `<span class="text-[9px] px-1 rounded bg-black/15">${list.length}</span>` : ''}
+              </div>
+              <div class="hm-pills">${pills}</div>
+            </div>`;
+        }
+      }
+
+      // Baris bawah: angka Level Dampak (1..5)
+      html += `<div style="grid-column: span 2"></div>`;
+      for (let d = 1; d <= 5; d++) html += axis('x', d, HM_D_LABELS[d]);
+      html += `<div style="grid-column: 3 / span 5" class="text-center text-[10px] font-extrabold uppercase tracking-wider text-slate-500 pt-1">Level Dampak</div></div>`;
+
+      container.innerHTML = html;
+    }
+
+    function renderRiskHeatmaps() {
+      const items = (appData && appData.peta_risiko) ? appData.peta_risiko : [];
+      const strip = document.getElementById('petaSummaryStrip');
+
+      if (strip) {
+        const aktual = hmBuildGridData(items, 'aktual').levelCounts;
+        const target = hmBuildGridData(items, 'target').levelCounts;
+        const keys = ['VH', 'H', 'M', 'L', 'VL'];
+        strip.innerHTML = keys.map((k, i) => {
+          const lv = HM_LEVELS[k];
+          const diff = target[k] - aktual[k];
+          const diffText = diff === 0 ? 'tetap' : (diff > 0 ? `+${diff}` : `${diff}`);
+          return `
+            <div class="rounded-xl px-3 py-2 shadow-sm min-w-0 ${i === keys.length - 1 ? 'col-span-2 sm:col-span-1' : ''}" style="background:${lv.bg};color:${lv.fg}">
+              <p class="text-xs font-extrabold uppercase tracking-wide">${esc(lv.short)}</p>
+              <div class="flex items-baseline gap-1.5 mt-1">
+                <span class="text-xl font-extrabold tabular-nums">${aktual[k]}</span>
+                <i class="fa-solid fa-arrow-right text-[11px]"></i>
+                <span class="text-xl font-extrabold tabular-nums">${target[k]}</span>
+              </div>
+              <p class="text-[10px] font-semibold">Aktual → Target (${diffText})</p>
+            </div>`;
+        }).join('');
+      }
+
+      hmCancelAnimation();
+      hmCloseAxisPopover();
+      renderSunbursts(items);
+      renderSingleHeatmap('heatmapAktual', items, 'aktual');
+      renderSingleHeatmap('heatmapTarget', items, 'target');
+      hmLayout();
+      // Pertahankan sorotan setelah data diperbarui, tanpa memutar ulang animasi
+      if (hmFocusNo) applyHmFocus(false);
+    }
+
+    // ---------- Diagram lingkaran bertingkat: level (dalam) -> risiko (luar) ----------
+    let sunCharts = {};
+
+    function renderSunbursts(items) {
+      Object.values(sunCharts).forEach(c => c && c.destroy());
+      sunCharts = {};
+      if (!window.Chart) return;
+      const order = ['VH', 'H', 'M', 'L', 'VL'];
+
+      [['aktual', 'chartSunAktual', 'Aktual'], ['target', 'chartSunTarget', 'Target']].forEach(([mode, id, title]) => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        const list = [];
+        (items || []).forEach(it => {
+          const c = hmResolveCoords(it[mode]);
+          if (!c) return;
+          const lv = hmCellLevel(c.k, c.d);
+          list.push({ it, lv, skor: c.k * c.d });
+        });
+        const num = x => parseInt(String(x.it.no).replace(/\D/g, ''), 10) || 0;
+        list.sort((a, b) => order.indexOf(a.lv.key) - order.indexOf(b.lv.key) || b.skor - a.skor || num(a) - num(b));
+        const groups = order.map(k => ({ lv: HM_LEVELS[k], n: list.filter(x => x.lv.key === k).length })).filter(g => g.n > 0);
+
+        const outer = {
+          data: list.map(() => 1),
+          backgroundColor: list.map(x => x.lv.bg),
+          borderColor: ctx => list[ctx.dataIndex] && list[ctx.dataIndex].it.no === hmFocusNo ? '#0F172A' : '#FFFFFF',
+          borderWidth: ctx => list[ctx.dataIndex] && list[ctx.dataIndex].it.no === hmFocusNo ? 4 : 1.5,
+          offset: ctx => list[ctx.dataIndex] && list[ctx.dataIndex].it.no === hmFocusNo ? 14 : 0,
+          weight: 1.1
+        };
+        const inner = {
+          data: groups.map(g => g.n),
+          backgroundColor: groups.map(g => g.lv.bg),
+          borderColor: '#FFFFFF', borderWidth: 3, weight: 1
+        };
+
+        const textPlugin = {
+          id: 'sunText',
+          afterDatasetsDraw(chart) {
+            const { ctx, chartArea: a } = chart;
+            ctx.save();
+            ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+            // Chart.js: dataset pertama = cincin terluar (risiko), dataset kedua = cincin dalam (level)
+            const luar = chart.getDatasetMeta(0), dalam = chart.getDatasetMeta(1);
+            dalam.data.forEach((arc, i) => {
+              const sudut = arc.endAngle - arc.startAngle;
+              const r = (arc.innerRadius + arc.outerRadius) / 2;
+              const m = (arc.startAngle + arc.endAngle) / 2;
+              const tebal = arc.outerRadius - arc.innerRadius;
+              const busur = sudut * r;
+              const g = groups[i];
+              const x = arc.x + Math.cos(m) * r, y = arc.y + Math.sin(m) * r;
+              const singkat = { VH: 'VH', H: 'H', M: 'M', L: 'L', VL: 'VL' }[g.lv.key];
+              ctx.fillStyle = g.lv.fg;
+              // Pilih teks terbesar yang masih muat di irisan: nama + jumlah, singkatan + jumlah, atau jumlah saja
+              ctx.font = `700 10px ${FONT}`;
+              const lebarNama = ctx.measureText(g.lv.short).width;
+              if (lebarNama + 8 <= tebal && lebarNama + 8 <= busur) {
+                ctx.fillText(g.lv.short, x, y - 6);
+                ctx.font = `800 12px ${FONT}`;
+                ctx.fillText(String(g.n), x, y + 7);
+              } else if (busur >= 26) {
+                ctx.font = `800 10px ${FONT}`;
+                ctx.fillText(singkat, x, y - 5);
+                ctx.fillText(String(g.n), x, y + 6);
+              } else {
+                // Irisan terlalu sempit: tulis nama level di luar cincin, sejajar dengan irisannya
+                const R = luar.data.length ? luar.data[0].outerRadius : arc.outerRadius;
+                const ox = arc.x + Math.cos(m) * (R + 8), oy = arc.y + Math.sin(m) * (R + 8);
+                const kanan = Math.cos(m) >= 0;
+                ctx.save();
+                ctx.textAlign = kanan ? 'left' : 'right';
+                ctx.fillStyle = PAL.ink;
+                ctx.font = `800 10px ${FONT}`;
+                ctx.fillText(`${g.lv.short} (${g.n})`, ox, oy);
+                ctx.restore();
+              }
+            });
+            luar.data.forEach((arc, i) => {
+              if (arc.circumference < 0.12) return;
+              const r = (arc.innerRadius + arc.outerRadius) / 2;
+              const m = (arc.startAngle + arc.endAngle) / 2;
+              ctx.fillStyle = list[i].lv.fg;
+              ctx.font = `800 10px ${FONT}`;
+              ctx.save();
+              ctx.translate(arc.x + Math.cos(m) * r, arc.y + Math.sin(m) * r);
+              ctx.rotate(Math.cos(m) < 0 ? m + Math.PI : m);
+              ctx.fillText(list[i].it.no, 0, 0);
+              ctx.restore();
+            });
+            ctx.fillStyle = PAL.ink;
+            ctx.font = `800 22px ${FONT}`;
+            ctx.fillText(String(list.length), (a.left + a.right) / 2, (a.top + a.bottom) / 2 - 7);
+            ctx.fillStyle = PAL.muted;
+            ctx.font = `600 10px ${FONT}`;
+            ctx.fillText('risiko', (a.left + a.right) / 2, (a.top + a.bottom) / 2 + 10);
+            ctx.restore();
+          }
+        };
+
+        sunCharts[mode] = new Chart(el.getContext('2d'), {
+          type: 'doughnut',
+          plugins: [bgPlugin, textPlugin],
+          data: { labels: list.map(x => x.it.no), datasets: [outer, inner] },
+          options: {
+            responsive: true, maintainAspectRatio: false, cutout: '22%', rotation: 0,
+            layout: { padding: { top: 18, bottom: 18, left: 50, right: 50 } },
+            animation: { duration: 500 },
+            onHover: (e, els) => { e.native.target.style.cursor = els.some(x => x.datasetIndex === 0) ? 'pointer' : 'default'; },
+            onClick: (e, els) => {
+              const hit = els.find(x => x.datasetIndex === 0);
+              if (hit && list[hit.index]) focusRisk(list[hit.index].it.no, mode);
+            },
+            plugins: {
+              legend: { display: false },
+              tooltip: {
+                ...tooltipCfg,
+                callbacks: {
+                  title: c => c[0].datasetIndex === 0
+                    ? `${list[c[0].dataIndex].it.no} • ${list[c[0].dataIndex].it.kode_risiko || ''}`
+                    : groups[c[0].dataIndex].lv.short,
+                  label: c => {
+                    if (c.datasetIndex === 1) return ` ${groups[c.dataIndex].n} risiko (${fmtId(fmtPct(groups[c.dataIndex].n, list.length))}%)`;
+                    const x = list[c.dataIndex];
+                    return [` Skor ${x.skor} • ${x.lv.short} (${title})`, ` ${String(x.it.uraian_risiko || '').slice(0, 90)}`];
+                  }
+                }
+              }
+            }
+          }
+        });
+      });
+    }
+
+    // Sebaran risiko disembunyikan dulu; dibuka lewat tombol
+    function toggleSebaran(paksaBuka) {
+      const grid = document.getElementById('sunGrid');
+      if (!grid) return;
+      const buka = typeof paksaBuka === 'boolean' ? paksaBuka : grid.classList.contains('hidden');
+      grid.classList.toggle('hidden', !buka);
+      const tombol = document.getElementById('btnSebaran');
+      if (tombol) tombol.setAttribute('aria-expanded', String(buka));
+      const teks = document.getElementById('textSebaran');
+      if (teks) teks.textContent = buka ? 'Sembunyikan Sebaran Risiko per Level' : 'Tampilkan Sebaran Risiko per Level';
+      const chev = document.getElementById('chevSebaran');
+      if (chev) chev.style.transform = buka ? 'rotate(180deg)' : '';
+      if (buka) {
+        // Ukuran baru terbaca setelah panel tampil
+        requestAnimationFrame(() => {
+          Object.values(sunCharts).forEach(c => { if (c) { c.resize(); c.update(); } });
+          grid.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        });
+      }
+    }
+
+    function hmSunRefresh() {
+      Object.values(sunCharts).forEach(c => c && c.update('none'));
+    }
+
+    // Seragamkan tinggi seluruh sel di kedua peta: persegi, atau lebih tinggi bila isinya padat
+    function hmLayout() {
+      const shells = [...document.querySelectorAll('.hm-grid-shell')].filter(el => el.offsetWidth > 0);
+      if (!shells.length) return;
+      shells.forEach(s => s.style.setProperty('--hm-h', '0px'));
+      let h = 0;
+      shells.forEach(s => s.querySelectorAll('.hm-cell').forEach(cell => {
+        const cs = getComputedStyle(cell);
+        const isi = cell.querySelector('.hm-cell-head').offsetHeight + cell.querySelector('.hm-pills').scrollHeight +
+          parseFloat(cs.paddingTop) + parseFloat(cs.paddingBottom) + 8;
+        h = Math.max(h, cell.offsetWidth, isi);
+      }));
+      shells.forEach(s => s.style.setProperty('--hm-h', `${Math.ceil(h)}px`));
+    }
+
+    // Susun ulang saat lebar peta berubah (ganti tab, putar layar, ubah ukuran jendela)
+    if (window.ResizeObserver) {
+      let lebarTerakhir = 0;
+      const pengamat = new ResizeObserver(entries => {
+        const lebar = Math.round(entries[0].contentRect.width);
+        if (lebar === lebarTerakhir) return;
+        lebarTerakhir = lebar;
+        if (!lebar) return;
+        requestAnimationFrame(() => {
+          hmLayout();
+          if (hmFocusNo) { hmCancelAnimation(); applyHmFocus(false); }
+        });
+      });
+      document.addEventListener('DOMContentLoaded', () => {
+        const el = document.getElementById('heatmapAktual');
+        if (el) pengamat.observe(el);
+      });
+    }
+
+    // ---------- Sorotan & animasi perpindahan Aktual -> Target ----------
+    let hmFocusNo = null;
+    let hmFocusFrom = 'aktual';
+    let hmTimers = [];
+    let hmFrame = null;
+
+    function hmCancelAnimation() {
+      hmTimers.forEach(clearTimeout);
+      hmTimers = [];
+      if (hmFrame) cancelAnimationFrame(hmFrame);
+      hmFrame = null;
+    }
+
+    function hmResetVisual() {
+      hmSunRefresh();
+      hmCancelAnimation();
+      document.querySelectorAll('.hm-overlay, .hm-mover').forEach(el => el.remove());
+      document.querySelectorAll('.hm-grid-shell').forEach(el => el.classList.remove('is-focusing'));
+      document.querySelectorAll('.hm-cell').forEach(el => el.classList.remove('is-zoom'));
+      document.querySelectorAll('.hm-pill.is-focus').forEach(el => el.classList.remove('is-focus'));
+    }
+
+    function clearHmFocus() {
+      hmFocusNo = null;
+      hmResetVisual();
+      document.getElementById('hmFocusBar').classList.add('hidden');
+    }
+
+    function focusRisk(riskNo, fromMode) {
+      if (hmFocusNo === riskNo) return clearHmFocus(); // klik kedua menutup sorotan
+      hmFocusNo = riskNo;
+      hmFocusFrom = fromMode || 'aktual';
+      hmCloseAxisPopover();
+      applyHmFocus(true);
+    }
+
+    function applyHmFocus(animate) {
+      hmResetVisual();
+      const item = ((appData && appData.peta_risiko) || []).find(x => x.no === hmFocusNo);
+      if (!item) return clearHmFocus();
+      if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) animate = false;
+
+      const a = hmResolveCoords(item.aktual);
+      const t = hmResolveCoords(item.target);
+      const shellA = document.querySelector('.hm-grid-shell[data-mode="aktual"]');
+      const shellT = document.querySelector('.hm-grid-shell[data-mode="target"]');
+      if (!shellA || !shellT) return;
+      const cellOf = (shell, c) => c && shell.querySelector(`.hm-cell[data-cell="${c.k}_${c.d}"]`);
+      const cellA = cellOf(shellA, a);
+      const cellT = cellOf(shellT, t);
+
+      const pillsOf = shell => shell.querySelectorAll(`.hm-pill[data-risk="${hmFocusNo}"]`);
+      hmShowFocusText(item, a, t);
+
+      const zoomSource = () => {
+        shellA.classList.add('is-focusing');
+        if (cellA) cellA.classList.add('is-zoom');
+        pillsOf(shellA).forEach(el => el.classList.add('is-focus'));
+      };
+      const dimTarget = () => shellT.classList.add('is-focusing');
+      const zoomTarget = () => {
+        if (cellT) cellT.classList.add('is-zoom');
+        pillsOf(shellT).forEach(el => el.classList.add('is-focus'));
+      };
+
+      if (!animate) {
+        zoomSource(); dimTarget(); zoomTarget();
+        hmDrawMove(cellA, cellT, 0);
+        return;
+      }
+
+      // Urutan: zoom Aktual -> satu panah menyeberang ke peta Target -> zoom sel Target
+      void shellA.offsetWidth;
+      zoomSource();
+      const ikuti = hmBringIntoView(cellA, cellT);
+      hmTimers.push(setTimeout(dimTarget, 500));
+      hmTimers.push(setTimeout(() => {
+        if (cellA && cellT) hmDrawMove(cellA, cellT, 1300, zoomTarget, ikuti);
+        else zoomTarget();
+      }, 850));
+    }
+
+    // Area layar yang tidak tertutup header dan bilah keterangan
+    function hmViewArea() {
+      const header = document.querySelector('header');
+      const bar = document.getElementById('hmFocusBar');
+      const top = header ? Math.max(0, header.getBoundingClientRect().bottom) : 0;
+      return { top, bottom: window.innerHeight - bar.offsetHeight - 16 };
+    }
+
+    // Gulir agar sel asal & tujuan terlihat. Bila tidak muat sekaligus, kembalikan true
+    // supaya layar mengikuti ujung panah selama animasi.
+    function hmBringIntoView(from, to) {
+      if (!from || !to) return false;
+      const ra = from.getBoundingClientRect(), rb = to.getBoundingClientRect();
+      const area = hmViewArea();
+      const top = Math.min(ra.top, rb.top) - 20, bottom = Math.max(ra.bottom, rb.bottom) + 20;
+      if (top >= area.top && bottom <= area.bottom) return false;
+      const muat = bottom - top <= area.bottom - area.top;
+      const tengah = muat ? (top + bottom) / 2 : ra.top + ra.height / 2;
+      window.scrollBy({ top: tengah - (area.top + area.bottom) / 2, behavior: 'smooth' });
+      return !muat;
+    }
+
+    // Satu panah lengkung dari sel di peta Aktual ke sel di peta Target
+    function hmDrawMove(from, to, duration, done, follow) {
+      const wrap = document.getElementById('hmMaps');
+      if (!wrap || !from || !to) { if (done) done(); return; }
+      // Posisi tanpa efek zoom, relatif terhadap pembungkus kedua peta
+      const center = el => {
+        let x = el.offsetWidth / 2, y = el.offsetHeight / 2;
+        for (let n = el; n && n !== wrap; n = n.offsetParent) {
+          x += n.offsetLeft; y += n.offsetTop;
+          if (n.offsetParent && n.offsetParent !== wrap) { x += n.offsetParent.clientLeft; y += n.offsetParent.clientTop; }
+        }
+        return { x, y };
+      };
+      const p0 = center(from), p1 = center(to);
+      const dx = p1.x - p0.x, dy = p1.y - p0.y;
+      const dist = Math.hypot(dx, dy) || 1;
+      // Lengkungan: ke atas untuk peta berdampingan, ke samping untuk peta atas-bawah
+      let nx = -dy / dist, ny = dx / dist;
+      const sampingan = Math.abs(dx) >= Math.abs(dy);
+      if (sampingan ? ny > 0 : nx < 0) { nx = -nx; ny = -ny; }
+      const lengkung = Math.min(sampingan ? 110 : 60, dist * 0.22);
+      const c = { x: (p0.x + p1.x) / 2 + nx * lengkung, y: (p0.y + p1.y) / 2 + ny * lengkung };
+      const at = u => ({
+        x: (1 - u) * (1 - u) * p0.x + 2 * (1 - u) * u * c.x + u * u * p1.x,
+        y: (1 - u) * (1 - u) * p0.y + 2 * (1 - u) * u * c.y + u * u * p1.y
+      });
+      // Panah mulai dan berakhir di tepi sel, bukan menutupi kode risiko
+      const titik = Array.from({ length: 201 }, (_, i) => at(i / 200));
+      const luar = (q, pusat, el, skala) => Math.max(Math.abs(q.x - pusat.x) / el.offsetWidth, Math.abs(q.y - pusat.y) / el.offsetHeight) >= skala;
+      let awal = titik.findIndex(q => luar(q, p0, from, 0.4));
+      let akhir = 200;
+      while (akhir > 0 && !luar(titik[akhir], p1, to, 0.66)) akhir--;
+      awal = Math.max(0, Math.min(awal, akhir - 1));
+
+      const NS = 'http://www.w3.org/2000/svg';
+      const svg = document.createElementNS(NS, 'svg');
+      svg.setAttribute('class', 'hm-overlay');
+      const make = (tag, attrs) => {
+        const el = document.createElementNS(NS, tag);
+        Object.entries(attrs).forEach(([key, val]) => el.setAttribute(key, val));
+        svg.appendChild(el);
+        return el;
+      };
+      const garis = { fill: 'none', 'stroke-linecap': 'round', 'stroke-linejoin': 'round' };
+      const halo = make('polyline', { ...garis, stroke: '#FFFFFF', 'stroke-width': 9 });
+      const line = make('polyline', { ...garis, stroke: '#0F172A', 'stroke-width': 4.5, class: 'hm-arrow' });
+      const head = make('polygon', { fill: '#0F172A', stroke: '#FFFFFF', 'stroke-width': 2, 'stroke-linejoin': 'round' });
+      wrap.appendChild(svg);
+
+      let mover = null;
+      if (duration) {
+        mover = document.createElement('div');
+        mover.className = 'hm-mover';
+        mover.textContent = hmFocusNo;
+        wrap.appendChild(mover);
+      }
+
+      const draw = f => {
+        const i = Math.max(awal + 1, Math.round(awal + (akhir - awal) * f));
+        const pts = titik.slice(awal, i + 1).map(q => `${q.x},${q.y}`).join(' ');
+        halo.setAttribute('points', pts);
+        line.setAttribute('points', pts);
+        const q = titik[i];
+        const u = i / 200;
+        let tx = (1 - u) * (c.x - p0.x) + u * (p1.x - c.x), ty = (1 - u) * (c.y - p0.y) + u * (p1.y - c.y);
+        const t = Math.hypot(tx, ty) || 1;
+        tx /= t; ty /= t;
+        const L = 15, W = 9;
+        head.setAttribute('points', `${q.x + tx * 8},${q.y + ty * 8} ${q.x - tx * L - ty * W},${q.y - ty * L + tx * W} ${q.x - tx * L + ty * W},${q.y - ty * L - tx * W}`);
+        if (mover) {
+          const m = at(f);
+          mover.style.left = `${m.x}px`;
+          mover.style.top = `${m.y}px`;
+          if (follow) {
+            const area = hmViewArea();
+            const layarY = wrap.getBoundingClientRect().top + m.y;
+            window.scrollBy({ top: (layarY - (area.top + area.bottom) / 2) * 0.18, behavior: 'instant' });
+          }
+        }
+      };
+
+      if (!duration) { draw(1); return; }
+      let t0 = null;
+      const step = now => {
+        if (t0 === null) t0 = now;
+        const f = Math.min(1, (now - t0) / duration);
+        draw(f < 0.5 ? 4 * f * f * f : 1 - Math.pow(-2 * f + 2, 3) / 2);
+        if (f < 1) { hmFrame = requestAnimationFrame(step); return; }
+        hmFrame = null;
+        if (mover) mover.remove();
+        if (done) done();
+        if (follow) hmBringIntoView(to, to);
+      };
+      draw(0);
+      hmFrame = requestAnimationFrame(step);
+    }
+
+    function hmShowFocusText(item, a, t) {
+      const desc = (c) => {
+        if (!c) return '<span class="text-slate-400">belum diisi</span>';
+        const lv = hmCellLevel(c.k, c.d);
+        return `K${c.k} × D${c.d} = <b>${c.k * c.d}</b> <span class="px-1.5 py-0.5 rounded font-bold" style="background:${lv.bg};color:${lv.fg}">${lv.short}</span>`;
+      };
+      let ringkas = '';
+      if (a && t) {
+        const urutan = ['VL', 'L', 'M', 'H', 'VH'];
+        const selisih = urutan.indexOf(hmCellLevel(t.k, t.d).key) - urutan.indexOf(hmCellLevel(a.k, a.d).key);
+        ringkas = (a.k === t.k && a.d === t.d) ? 'Posisi tetap'
+          : selisih < 0 ? `Level turun ${-selisih} tingkat` : selisih > 0 ? `Level naik ${selisih} tingkat` : 'Posisi bergeser, level tetap';
+      }
+      document.getElementById('hmFocusText').innerHTML = `
+        <p class="font-extrabold text-[#FFF500]">${esc(item.no)} • ${esc(item.kode_risiko)}${ringkas ? ` — ${ringkas}` : ''}</p>
+        <p class="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1"><span>Aktual: ${desc(a)}</span><i class="fa-solid fa-arrow-right text-[10px]"></i><span>Target: ${desc(t)}</span></p>`;
+      document.getElementById('hmFocusBar').classList.remove('hidden');
+    }
+
+    // ---------- Keterangan level saat angka sumbu diklik ----------
+    function hmCloseAxisPopover() {
+      const pop = document.getElementById('hmAxisPopover');
+      if (pop) pop.remove();
+      document.querySelectorAll('.hm-axis.is-open').forEach(el => el.classList.remove('is-open'));
+    }
+
+    function hmOpenAxisPopover(btn) {
+      const wasOpen = btn.classList.contains('is-open');
+      hmCloseAxisPopover();
+      if (wasOpen) return;
+      const { axis, level, mode } = btn.dataset;
+      const isK = axis === 'y';
+      const label = (isK ? HM_K_LABELS : HM_D_LABELS)[level];
+      const list = ((appData && appData.peta_risiko) || []).filter(it => {
+        const c = hmResolveCoords(it[mode]);
+        return c && String(isK ? c.k : c.d) === level;
+      }).map(it => it.no);
+
+      const pop = document.createElement('div');
+      pop.id = 'hmAxisPopover';
+      pop.className = 'hm-axis-popover';
+      pop.setAttribute('role', 'status');
+      pop.innerHTML = `<b>Level ${isK ? 'Kemungkinan' : 'Dampak'} ${esc(level)}: ${esc(label)}</b>
+        <span>${list.length ? `${list.length} risiko (${mode === 'aktual' ? 'Aktual' : 'Target'}): ${esc(list.join(', '))}` : 'Tidak ada risiko pada level ini.'}</span>`;
+      document.body.appendChild(pop);
+      btn.classList.add('is-open');
+
+      const r = btn.getBoundingClientRect();
+      const lebar = document.documentElement.clientWidth;
+      const left = Math.max(8, Math.min(isK ? r.right + 8 : r.left + r.width / 2 - pop.offsetWidth / 2, lebar - pop.offsetWidth - 8));
+      const top = isK ? r.top + r.height / 2 - pop.offsetHeight / 2 : r.top - pop.offsetHeight - 8;
+      pop.style.left = `${left + window.scrollX}px`;
+      pop.style.top = `${top + window.scrollY}px`;
+    }
+
+    document.addEventListener('click', e => {
+      const btn = e.target.closest('.hm-axis');
+      if (btn) hmOpenAxisPopover(btn);
+      else if (!e.target.closest('#hmAxisPopover')) hmCloseAxisPopover();
+    });
+    document.addEventListener('keydown', e => {
+      if (e.key !== 'Escape') return;
+      hmCloseAxisPopover();
+      const modal = document.getElementById('heatmapRiskModal');
+      if (modal && !modal.classList.contains('hidden')) closeHeatmapModal();
+      else if (hmFocusNo) clearHmFocus();
+    });
+    window.addEventListener('resize', hmCloseAxisPopover);
+
+    function openHeatmapRiskModal(riskNo) {
+      const items = (appData && appData.peta_risiko) ? appData.peta_risiko : [];
+      const item = items.find(x => x.no === riskNo);
+      if (!item) return;
+
+      document.getElementById('hmModalNo').textContent = item.no;
+      document.getElementById('hmModalKode').textContent = item.kode_risiko || item.no;
+      document.getElementById('hmModalUraian').textContent = item.uraian_risiko || '-';
+
+      const fillSide = (prefix, side) => {
+        const coords = hmResolveCoords(side);
+        const lv = coords ? hmCellLevel(coords.k, coords.d) : HM_LEVELS.M;
+        const badge = document.getElementById(`${prefix}Level`);
+        badge.textContent = lv.short;
+        badge.className = `px-2 py-0.5 rounded-md text-[10px] font-bold border ${lv.pillBg}`;
+        document.getElementById(`${prefix}K`).textContent = side.k_label || (side.k ? `${side.k} - ${HM_K_LABELS[side.k]}` : '-');
+        document.getElementById(`${prefix}D`).textContent = side.d_label || (side.d ? `${side.d} - ${HM_D_LABELS[side.d]}` : '-');
+        document.getElementById(`${prefix}Skor`).textContent = side.skor != null ? side.skor : (coords ? coords.k * coords.d : '-');
+        document.getElementById(`${prefix}Kat`).textContent = side.kategori || '-';
+      };
+
+      fillSide('hmModalAkt', item.aktual || {});
+      fillSide('hmModalTgt', item.target || {});
+
+      document.getElementById('hmModalGoRegister').onclick = () => {
+        closeHeatmapModal();
+        switchView('view-register');
+        document.getElementById('filterPic').value = 'ALL';
+        document.getElementById('filterStatus').value = 'ALL';
+        document.getElementById('filterEfek').value = 'ALL';
+        document.getElementById('searchInput').value = item.kode_risiko || item.no;
+        drilldownFilter = { titikStatus: null, onlyRencanaItems: false, label: '' };
+        applyFilters();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      };
+
+      document.getElementById('heatmapRiskModal').classList.remove('hidden');
+    }
+
+    function closeHeatmapModal() {
+      const m = document.getElementById('heatmapRiskModal');
+      if (m) m.classList.add('hidden');
+    }
+
+    function downloadHeatmap(mode) {
+      const items = (appData && appData.peta_risiko) ? appData.peta_risiko : [];
+      if (!items.length) return;
+      const { cells, levelCounts } = hmBuildGridData(items, mode);
+
+      const scale = 2;
+      const W = 980, H = 700;
+      const canvas = document.createElement('canvas');
+      canvas.width = W * scale;
+      canvas.height = H * scale;
+      const ctx = canvas.getContext('2d');
+      ctx.scale(scale, scale);
+
+      ctx.fillStyle = '#FFFFFF';
+      ctx.fillRect(0, 0, W, H);
+
+      // Judul
+      ctx.fillStyle = '#0F172A';
+      ctx.font = `800 20px ${FONT}`;
+      const title = mode === 'aktual' ? 'Peta Risiko Aktual (Inherent Risk) — ITJEN KESDM' : 'Peta Risiko Target (Harapan) — ITJEN KESDM';
+      ctx.fillText(title, 32, 40);
+      ctx.fillStyle = '#64748B';
+      ctx.font = `500 12px ${FONT}`;
+      const sub = mode === 'aktual'
+        ? 'Sumber: Sheet RR Itjen 2026 (Kemungkinan S, Dampak T, Kategori Kolom V)'
+        : 'Sumber: Sheet RR Itjen 2026 (Target Kemungkinan AD, Dampak AE, Kategori Kolom AG)';
+      ctx.fillText(sub, 32, 60);
+
+      // Legend
+      let lx = 32;
+      ['VH', 'H', 'M', 'L', 'VL'].forEach(key => {
+        const lv = HM_LEVELS[key];
+        ctx.fillStyle = lv.bg;
+        ctx.beginPath();
+        ctx.arc(lx + 6, 86, 6, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = '#334155';
+        ctx.font = `700 12px ${FONT}`;
+        const label = `${lv.short} (${levelCounts[key]})`;
+        ctx.fillText(label, lx + 18, 90);
+        lx += ctx.measureText(label).width + 38;
+      });
+
+      const gx = 195, gy = 114, cw = 148, ch = 96, gap = 6;
+
+      // Y-axis title
+      ctx.save();
+      ctx.translate(22, gy + (5 * ch + 4 * gap) / 2);
+      ctx.rotate(-Math.PI / 2);
+      ctx.textAlign = 'center';
+      ctx.fillStyle = '#475569';
+      ctx.font = `800 12px ${FONT}`;
+      ctx.fillText('LEVEL KEMUNGKINAN', 0, 0);
+      ctx.restore();
+
+      for (let row = 0; row < 5; row++) {
+        const k = 5 - row;
+        const y = gy + row * (ch + gap);
+
+        // Y label box
+        ctx.fillStyle = '#F8FAFC';
+        ctx.strokeStyle = '#E2E8F0';
+        ctx.lineWidth = 1;
+        ctx.fillRect(38, y, 148, ch);
+        ctx.strokeRect(38, y, 148, ch);
+        ctx.fillStyle = '#0F172A';
+        ctx.font = `800 12px ${FONT}`;
+        ctx.fillText(`${k}`, 48, y + ch / 2 + 4);
+        ctx.fillStyle = '#334155';
+        ctx.font = `600 11px ${FONT}`;
+        const words = HM_K_LABELS[k].split(' ');
+        if (words.length > 2) {
+          ctx.fillText(words.slice(0, 2).join(' '), 66, y + ch / 2 - 4);
+          ctx.fillText(words.slice(2).join(' '), 66, y + ch / 2 + 12);
+        } else {
+          ctx.fillText(HM_K_LABELS[k], 66, y + ch / 2 + 4);
+        }
+
+        for (let d = 1; d <= 5; d++) {
+          const x = gx + (d - 1) * (cw + gap);
+          const lv = hmCellLevel(k, d);
+          ctx.fillStyle = lv.bg;
+          ctx.fillRect(x, y, cw, ch);
+
+          // Score in corner
+          ctx.fillStyle = lv.fg;
+          ctx.font = `800 11px ${FONT}`;
+          ctx.fillText(String(k * d), x + 8, y + 17);
+
+          // Risk pills
+          const list = cells[`${k}_${d}`];
+          let px = x + 8, py = y + 26;
+          list.forEach(it => {
+            ctx.font = `800 10px ${FONT}`;
+            const pw = ctx.measureText(it.no).width + 10;
+            if (px + pw > x + cw - 6) {
+              px = x + 8;
+              py += 20;
+            }
+            ctx.fillStyle = 'rgba(255,255,255,0.95)';
+            ctx.fillRect(px, py, pw, 16);
+            ctx.strokeStyle = 'rgba(15,23,42,0.35)';
+            ctx.strokeRect(px, py, pw, 16);
+            ctx.fillStyle = '#0F172A';
+            ctx.fillText(it.no, px + 5, py + 11.5);
+            px += pw + 4;
+          });
+        }
+      }
+
+      // X-axis labels
+      const xy = gy + 5 * (ch + gap) + 4;
+      for (let d = 1; d <= 5; d++) {
+        const x = gx + (d - 1) * (cw + gap);
+        ctx.fillStyle = '#F8FAFC';
+        ctx.strokeStyle = '#E2E8F0';
+        ctx.fillRect(x, xy, cw, 44);
+        ctx.strokeRect(x, xy, cw, 44);
+        ctx.textAlign = 'center';
+        ctx.fillStyle = '#0F172A';
+        ctx.font = `800 12px ${FONT}`;
+        ctx.fillText(String(d), x + cw / 2, xy + 16);
+        ctx.fillStyle = '#334155';
+        ctx.font = `600 11px ${FONT}`;
+        ctx.fillText(HM_D_LABELS[d], x + cw / 2, xy + 34);
+      }
+      ctx.fillStyle = '#475569';
+      ctx.font = `800 12px ${FONT}`;
+      ctx.fillText('LEVEL DAMPAK', gx + (5 * cw + 4 * gap) / 2, xy + 66);
+
+      const a = document.createElement('a');
+      a.href = canvas.toDataURL('image/png', 1);
+      a.download = `Peta_Risiko_${mode === 'aktual' ? 'Aktual' : 'Target'}_${new Date().toISOString().slice(0, 10)}.png`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+    }
+
+    function filterByIrat(picName, opts = {}) {
       switchView('view-register');
-      document.getElementById("filterPic").value = picName;
-      document.getElementById("filterStatus").value = "ALL";
-      document.getElementById("filterEfek").value = "ALL";
+      const picSel = document.getElementById("filterPic");
+      if (picName && ![...picSel.options].some(o => o.value === picName)) {
+        const opt = document.createElement("option");
+        opt.value = picName;
+        opt.textContent = picName;
+        picSel.appendChild(opt);
+      }
+      picSel.value = picName || "ALL";
+      document.getElementById("filterStatus").value = opts.status || "ALL";
+      document.getElementById("filterEfek").value = opts.efek || "ALL";
       document.getElementById("searchInput").value = "";
+      drilldownFilter = {
+        titikStatus: opts.titikStatus || null,
+        onlyRencanaItems: Boolean(opts.onlyRencanaItems),
+        label: opts.label || ''
+      };
       applyFilters();
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
@@ -2291,7 +4232,7 @@
           : `<span class="text-slate-400 italic">-</span>`;
 
         const textF = row.rencana_tindak_pengendalian
-          ? `<div class="text-slate-800 font-normal leading-relaxed text-xs">${esc(row.rencana_tindak_pengendalian)}</div>`
+          ? `<div class="text-slate-800 font-normal leading-relaxed text-xs">${esc(row.rencana_tindak_pengendalian)}</div>${row.rencana_dari_sel_atas ? '<div class="mt-1 text-[10px] text-slate-400 italic">Mengikuti sel di atasnya</div>' : ''}`
           : `<span class="text-slate-400 italic">-</span>`;
 
         const textH = row.pengendalian_yang_sudah_dilakukan
@@ -2316,6 +4257,30 @@
       });
     }
 
+    function updateDrilldownBanner() {
+      const banner = document.getElementById("drilldownBanner");
+      const text = document.getElementById("drilldownBannerText");
+      if (!banner || !text) return;
+      if (drilldownFilter.label) {
+        text.innerHTML = `Filter spesifik dari grafik: <b>${esc(drilldownFilter.label)}</b>`;
+        banner.classList.remove("hidden");
+      } else {
+        banner.classList.add("hidden");
+      }
+    }
+
+    function onManualFilterChange() {
+      drilldownFilter = { titikStatus: null, onlyRencanaItems: false, label: '' };
+      applyFilters();
+    }
+
+    function clearDrilldownOnly() {
+      drilldownFilter = { titikStatus: null, onlyRencanaItems: false, label: '' };
+      document.getElementById("filterStatus").value = "ALL";
+      document.getElementById("filterEfek").value = "ALL";
+      applyFilters();
+    }
+
     function applyFilters() {
       const search = document.getElementById("searchInput").value.toLowerCase();
       const pic = document.getElementById("filterPic").value;
@@ -2335,20 +4300,30 @@
 
         const matchStatus = status === "ALL" || r.status_pengendalian === status;
         const matchEfek = efek === "ALL" ||
-          (efek === "-" && (r.efektivitas_pengendalian === "-" || !r.efektivitas_pengendalian)) ||
-          (r.efektivitas_pengendalian || "").includes(efek);
+          (efek === "-"
+            ? efekClass(r.efektivitas_pengendalian) === "belum"
+            : efekClass(r.efektivitas_pengendalian) === efekClass(efek));
 
-        return matchSearch && matchPic && matchStatus && matchEfek;
+        const matchTitik = !drilldownFilter.titikStatus ||
+          (titikStatusMap[r.no_risiko + '|' + r.pic_mitigasi] || 'belum') === drilldownFilter.titikStatus;
+
+        const matchRencanaItem = !drilldownFilter.onlyRencanaItems ||
+          Boolean(r.rencana_tindak_pengendalian || r.pengendalian_yang_sudah_dilakukan);
+
+        return matchSearch && matchPic && matchStatus && matchEfek && matchTitik && matchRencanaItem;
       });
 
+      updateDrilldownBanner();
       renderDetailTable(filtered);
     }
 
     function resetFilters() {
+      drilldownFilter = { titikStatus: null, onlyRencanaItems: false, label: '' };
       document.getElementById("searchInput").value = "";
       document.getElementById("filterPic").value = "ALL";
       document.getElementById("filterStatus").value = "ALL";
       document.getElementById("filterEfek").value = "ALL";
+      updateDrilldownBanner();
       renderDetailTable(appData.flat_records);
     }
 
