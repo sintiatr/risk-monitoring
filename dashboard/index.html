@@ -3482,12 +3482,15 @@
 
       // Efektivitas: jumlah rencana tindak pengendalian (kolom F) yang efektif / total rencana tindak.
       // Penilaian efektivitas diisi per risiko x PIC, jadi berlaku untuk semua rencana tindak di risiko x PIC tersebut.
-      const efekMap = {};
-      (appData.risks || []).forEach(r => Object.entries(r.pic_mitigasi || {}).forEach(([pic, m]) => { efekMap[r.no + '|' + pic] = efekClass(m.efektivitas); }));
-      const jmlEfektif = (appData.flat_records || []).filter(r => r.rencana_tindak_pengendalian && !r.rencana_dari_sel_atas
-        && efekMap[r.no_risiko + '|' + r.pic_mitigasi] === 'efektif').length;
-      const pEfek = fmtPct(jmlEfektif, s.totalRencanaF);
-      document.getElementById("kpiEfek").textContent = `${jmlEfektif}/${s.totalRencanaF}`;
+      // KPI Efektivitas dihitung langsung dari kolom R sheet Monitoring per RTP.
+      // Hanya RTP yang tercantum pada kolom F yang menjadi penyebut (146).
+      const rtpEfektivitasRows = (appData.flat_records || []).filter(r =>
+        r.rencana_tindak_pengendalian && String(r.rencana_tindak_pengendalian).trim() !== '-' && !r.rencana_dari_sel_atas);
+      const jmlEfektif = rtpEfektivitasRows.filter(r =>
+        efekClass(String(r.efektivitas_pengendalian || '').trim()) === 'efektif').length;
+      const totalEfektivitas = rtpEfektivitasRows.length;
+      const pEfek = fmtPct(jmlEfektif, totalEfektivitas);
+      document.getElementById("kpiEfek").textContent = `${jmlEfektif}/${totalEfektivitas}`;
       document.getElementById("kpiEfekPct").textContent = `${fmtId(pEfek)}%`;
       document.getElementById("kpiEfekBar").style.width = `${pEfek}%`;
 
