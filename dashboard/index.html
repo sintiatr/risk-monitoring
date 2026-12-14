@@ -1511,7 +1511,7 @@
             <div class="chart-head">
               <div>
                 <h3 class="chart-title"><span class="chart-dot" style="background:#1E3A8A"></span>Realisasi Rencana
-                  Tindak per PIC</h3>
+                  Tindak per PIC <span id="rencanaTotalChip" class="text-slate-500 font-semibold"></span></h3>
               </div>
               <button onclick="downloadChart('rencana','Realisasi_Rencana_Tindak_per_PIC')" class="chart-dl"
                 title="Unduh PNG" aria-label="Unduh grafik realisasi rencana">
@@ -3193,6 +3193,9 @@
     const fmtId = n => String(n).replace('.', ',');
     const shortUnit = u => u === 'Sekretariat Inspektorat Jenderal' ? 'Sekretariat Itjen (SIJ)' : u;
     const isDone = r => r.status_pengendalian === 'Sudah Dilakukan';
+    // Rencana Tindak Pengendalian (RTP) = baris yang benar-benar punya isian kolom F (bukan hasil isian sel gabungan). Total 146.
+    const isRtp = r => Boolean(r.rencana_tindak_pengendalian) &&
+      String(r.rencana_tindak_pengendalian).trim() !== '-' && !r.rencana_dari_sel_atas;
 
     // Status per titik mitigasi (risiko x PIC): lengkap / progress / belum
     //   lengkap  = semua rencana tindak di titik itu terealisasi
@@ -3275,7 +3278,8 @@
         : [...new Set(flat.map(r => r.pic_mitigasi).filter(Boolean))];
       const perPic = {};
       picOrder.forEach(p => { perPic[p] = { total: 0, sudah: 0 }; });
-      items.forEach(r => {
+      // Realisasi per PIC dihitung dari RTP kolom F (146), bukan dari seluruh baris register
+      flat.filter(isRtp).forEach(r => {
         const p = r.pic_mitigasi;
         if (!p) return;
         if (!perPic[p]) { perPic[p] = { total: 0, sudah: 0 }; picOrder.push(p); }
@@ -3823,6 +3827,8 @@
         const sisa = pics.map((p, i) => tot[i] - sud[i]);
         const pct = pics.map((p, i) => fmtPct(sud[i], tot[i]));
         const pctSisa = pics.map((p, i) => tot[i] > 0 ? Math.max(0, Math.round((100 - pct[i]) * 10) / 10) : 0);
+        const chip = document.getElementById('rencanaTotalChip');
+        if (chip) chip.textContent = `(total ${tot.reduce((a, b) => a + b, 0)} RTP)`;
         const renColor = v => v >= 50 ? PAL.green : PAL.red;
         const renHover = v => v >= 50 ? PAL.greenLight : PAL.redLight;
         const renText = v => v >= 50 ? PAL.greenDark : PAL.red;
@@ -5462,8 +5468,7 @@
         const matchTitik = !drilldownFilter.titikStatus ||
           (titikStatusMap[r.no_risiko + '|' + r.pic_mitigasi] || 'belum') === drilldownFilter.titikStatus;
 
-        const matchRencanaItem = !drilldownFilter.onlyRencanaItems ||
-          Boolean(r.rencana_tindak_pengendalian || r.pengendalian_yang_sudah_dilakukan);
+        const matchRencanaItem = !drilldownFilter.onlyRencanaItems || isRtp(r);
 
         return matchSearch && matchPic && matchStatus && matchEfek && matchTitik && matchRencanaItem;
       });
