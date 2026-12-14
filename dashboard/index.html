@@ -38,16 +38,6 @@
       background: #94a3b8;
     }
 
-    @media print {
-      .no-print {
-        display: none !important;
-      }
-
-      body {
-        background: white !important;
-      }
-    }
-
     /* ===== Komponen dashboard (palet selaras logo ESDM: kuning #FFF500 & hitam) ===== */
     :root {
       --ink: #0B0B0C;
@@ -679,196 +669,6 @@
       }
     }
 
-    /* ===== Cetak: satu dokumen A4 landscape berisi Dashboard + 3 tab =====
-       Kelas print-all dipasang di <body> oleh JS tepat sebelum cetak, sehingga tata letak
-       dan ukuran grafik sudah final saat dokumen dibuat. */
-    .print-only {
-      display: none;
-    }
-
-    @page {
-      size: A4 landscape;
-      margin: 8mm;
-    }
-
-    @media print {
-      html {
-        font-size: 14px;
-      }
-
-      * {
-        -webkit-print-color-adjust: exact !important;
-        print-color-adjust: exact !important;
-      }
-    }
-
-    body.print-all {
-      background: #fff !important;
-      display: block;
-    }
-
-    body.print-all .no-print,
-    body.print-all header,
-    body.print-all footer,
-    body.print-all .fixed,
-    body.print-all #hmFocusBar,
-    body.print-all #hmAxisPopover,
-    body.print-all .chart-dl,
-    body.print-all #highlightStrip,
-    body.print-all .hm-hint {
-      display: none !important;
-    }
-
-    body.print-all .print-only {
-      display: block;
-    }
-
-    body.print-all main {
-      width: 1050px;
-      max-width: 1050px;
-      margin: 0 auto;
-      padding: 0;
-    }
-
-    body.print-all .view-content {
-      display: none !important;
-    }
-
-    body.print-all #view-dashboard {
-      display: block !important;
-    }
-
-    body.print-all #view-data-efektivitas {
-      display: block !important;
-      break-before: page;
-      page-break-before: always;
-    }
-
-    body.print-all #view-data-efektivitas .overflow-auto {
-      max-height: none !important;
-      overflow: visible !important;
-    }
-
-    body.print-all #tab-rencana,
-    body.print-all #tab-efektivitas {
-      display: grid !important;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      margin-top: 14px;
-    }
-
-    body.print-all #tab-peta-risiko {
-      display: block !important;
-      margin-top: 14px;
-    }
-
-    body.print-all #tab-peta-risiko>*+* {
-      margin-top: 12px;
-    }
-
-    body.print-all #tab-efektivitas,
-    body.print-all #tab-peta-risiko {
-      break-before: page;
-      page-break-before: always;
-      margin-top: 0;
-    }
-
-    body.print-all #sunGrid {
-      display: grid !important;
-      break-before: page;
-      page-break-before: always;
-    }
-
-    body.print-all #view-dashboard>section:first-of-type {
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-    }
-
-    body.print-all .grid.md\:grid-cols-2,
-    body.print-all .grid.lg\:grid-cols-5 {
-      display: grid;
-    }
-
-    body.print-all .md\:grid-cols-2 {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-
-    body.print-all .lg\:grid-cols-5 {
-      grid-template-columns: repeat(5, minmax(0, 1fr));
-    }
-
-    body.print-all .chart-card,
-    body.print-all .kpi-card {
-      break-inside: avoid;
-      page-break-inside: avoid;
-      box-shadow: none !important;
-      transform: none !important;
-    }
-
-    body.print-all .chart-card {
-      border: 1px solid #E2E8F0;
-      border-top: 2px solid var(--brand-deep);
-    }
-
-    body.print-all #view-dashboard {
-      font-size: 12px;
-    }
-
-    #printHeader {
-      border-bottom: 3px solid #FFF500;
-      padding: 0 0 8px;
-      margin: 0 auto 12px;
-      width: 1050px;
-    }
-
-    #printHeader .ph-title {
-      font-size: 20px;
-      font-weight: 800;
-      color: #0B0B0C;
-    }
-
-    #printHeader .ph-title span {
-      font-size: 11px;
-      background: #FFF500;
-      border-radius: 9999px;
-      padding: 2px 10px;
-      margin-left: 8px;
-      vertical-align: middle;
-    }
-
-    #printHeader .ph-sub {
-      font-size: 12px;
-      color: #475569;
-      margin-top: 2px;
-    }
-
-    #printHeader .ph-meta {
-      font-size: 10.5px;
-      color: #64748B;
-      margin-top: 2px;
-    }
-
-    .print-section {
-      grid-column: 1 / -1;
-      font-size: 14px;
-      font-weight: 800;
-      color: #0B0B0C;
-      padding-left: 8px;
-      border-left: 4px solid #FFF500;
-      margin: 0 0 2px;
-      break-after: avoid;
-    }
-
-    body.print-all .chart-card>.relative {
-      height: 255px !important;
-    }
-
-    body.print-all #chartEfek {
-      max-height: 190px;
-    }
-
-    body.print-all #sunGrid .relative {
-      height: 330px !important;
-    }
-
     /* ===== KPI card terang & transparan (tint kuning logo) ===== */
     .kpi-card {
       --kpi-bg: rgba(254, 252, 149, .5);
@@ -1125,7 +925,7 @@
 
     /* Ringkasan level 4 peta */
     .hm-sum { display: grid; gap: 4px; max-width: 720px; font-size: 12px; }
-    .hm-sum-head, .hm-sum-row { display: grid; grid-template-columns: 96px repeat(6, minmax(0, 1fr)); gap: 4px; align-items: center; }
+    .hm-sum-head, .hm-sum-row { display: grid; grid-template-columns: 96px repeat(3, minmax(0, 1fr)); gap: 4px; align-items: center; }
     .hm-sum-head span { font-size: 10px; font-weight: 700; color: #64748B; text-align: center; letter-spacing: .02em; }
     .hm-sum-lv { font-weight: 800; padding: 4px 8px; border-radius: 6px; font-size: 11px; }
     .hm-sum-n { text-align: center; font-weight: 800; font-size: 15px; font-variant-numeric: tabular-nums; background: #F1F5F9; border-radius: 6px; padding: 3px 0; }
@@ -1340,11 +1140,6 @@
           <i id="iconFullscreen" class="fa-solid fa-expand"></i>
           <span id="textFullscreen">Layar Penuh</span>
         </button>
-        <button onclick="cetakLaporan()"
-          class="text-xs bg-white/10 hover:bg-white/20 text-slate-200 hover:text-[#FFF500] px-3.5 py-2 rounded-lg border border-slate-700 hover:border-[#FFF500]/60 transition flex items-center gap-1.5 shadow-sm font-medium">
-          <i class="fa-solid fa-print"></i>
-          <span>Cetak PDF</span>
-        </button>
       </div>
     </div>
   </header>
@@ -1375,13 +1170,6 @@
   </div>
 
   <!-- Main Content -->
-  <!-- Kop dokumen: hanya tampil saat dicetak -->
-  <div id="printHeader" class="print-only">
-    <div class="ph-title">Monitoring Pengendalian Risiko <span>TW III 2026</span></div>
-    <div class="ph-sub">Inspektorat Jenderal Kementerian Energi dan Sumber Daya Mineral</div>
-    <div id="printMeta" class="ph-meta"></div>
-  </div>
-
   <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-4 space-y-4">
 
     <!-- VIEW 0: DASHBOARD RINGKASAN & GRAFIK -->
@@ -1489,12 +1277,11 @@
 
         <!-- Tab 1: Realisasi Rencana Tindak -->
         <div id="tab-rencana" class="dash-tab-panel grid grid-cols-1 lg:grid-cols-2 gap-4">
-          <h2 class="print-only print-section">1. Realisasi Rencana Tindak</h2>
           <!-- 1. Gambaran Risiko per Unit -->
           <div class="chart-card">
             <div class="chart-head">
               <div>
-                <h3 class="chart-title"><span class="chart-dot" style="background:#1E3A8A"></span>Gambaran Risiko per Unit
+                <h3 class="chart-title"><span class="chart-dot" style="background:#1E3A8A"></span>Gambaran Risiko per Unit <span id="unitTotalChip" class="text-slate-500 font-semibold"></span>
                 </h3>
               </div>
               <button onclick="downloadChart('unit','Gambaran_Risiko_per_Unit')" class="chart-dl" title="Unduh PNG"
@@ -1539,13 +1326,13 @@
 
         <!-- Tab 2: Efektivitas -->
         <div id="tab-efektivitas" class="dash-tab-panel hidden grid grid-cols-1 lg:grid-cols-2 gap-4">
-          <h2 class="print-only print-section">2. Efektivitas Pengendalian</h2>
           <!-- 3. Efektivitas total (donut) -->
           <div class="chart-card">
             <div class="chart-head">
               <div>
                 <h3 class="chart-title"><span class="chart-dot" style="background:#F59E0B"></span>Efektivitas
                   Pengendalian</h3>
+                <p class="text-[11px] text-slate-500 mt-0.5">Penilaian efektivitas yang diisi unit, per rencana tindak</p>
               </div>
               <button onclick="downloadChart('efek','Efektivitas_Pengendalian')" class="chart-dl" title="Unduh PNG"
                 aria-label="Unduh grafik efektivitas">
@@ -1562,6 +1349,7 @@
               <div>
                 <h3 class="chart-title"><span class="chart-dot" style="background:#0284C7"></span>Efektivitas per PIC
                 </h3>
+                <p class="text-[11px] text-slate-500 mt-0.5">Penilaian efektivitas yang diisi unit, per rencana tindak</p>
               </div>
               <button onclick="downloadChart('efekPic','Efektivitas_per_PIC')" class="chart-dl" title="Unduh PNG"
                 aria-label="Unduh grafik efektivitas per PIC">
@@ -1577,6 +1365,7 @@
             <div class="chart-head">
               <div>
                 <h3 class="chart-title"><span class="chart-dot" style="background:#7C3AED"></span>Efektivitas per Rencana Tindak Pengendalian <span id="efekRencanaCount" class="text-slate-400 font-semibold"></span></h3>
+                <p class="text-[11px] text-slate-500 mt-0.5">Kategori dihitung dari empat kriteria: pencapaian target, skor risiko harapan, pelaksanaan pengendalian, dan data dukung (rincian di menu Data Efektivitas)</p>
               </div>
               <button onclick="downloadChart('efekRencana','Efektivitas_per_Rencana_Tindak')" class="chart-dl" title="Unduh PNG"
                 aria-label="Unduh grafik efektivitas per rencana tindak pengendalian">
@@ -1591,15 +1380,14 @@
 
         <!-- Tab 3: Peta Risiko (4 Heatmap 5x5) -->
         <div id="tab-peta-risiko" class="dash-tab-panel hidden space-y-2">
-          <h2 class="print-only print-section">3. Peta Risiko</h2>
           <!-- Distribusi risiko (donat) -->
           <div class="hm-donuts no-print">
             <div class="hm-dcard">
-              <div class="hm-dtitle">Ringkasan Level Risiko <span>jumlah risiko per level pada 4 peta</span></div>
+              <div class="hm-dtitle">Ringkasan Level Risiko</div>
               <div id="petaSummaryStrip" class="hm-sum-wrap"></div>
             </div>
             <div class="hm-dcard">
-              <div class="hm-dtitle">Priority &amp; Risk Hotspots <span>level risiko pada peta</span></div>
+              <div class="hm-dtitle">Priority &amp; Risk Hotspots</div>
               <div id="donutLevelTabs" class="hm-dtabs"></div>
               <div id="donutLevel"></div>
             </div>
@@ -1613,7 +1401,7 @@
             <table class="pt-table">
               <thead><tr>
                 <th>Risiko</th><th class="pt-left">Uraian Risiko</th>
-                <th>Inherent<br>(Kategori RR)</th><th>Aktual<br>(kolom P)</th><th>Harapan<br>(kolom Q)</th><th>Target Skor<br>(RR AD–AG)</th>
+                <th>Inherent<br>Risk</th><th>Aktual</th><th>Risiko<br>Harapan</th><th>Target</th>
               </tr></thead>
               <tbody id="petaTableBody"></tbody>
             </table>
@@ -1628,11 +1416,11 @@
               <i id="chevSebaran" class="fa-solid fa-chevron-down text-[10px] transition-transform"></i>
             </button>
           </div>
-          <div id="sunGrid" class="hidden grid grid-cols-1 md:grid-cols-2 gap-3 lg:gap-5">
+          <div id="sunGrid" class="hidden grid grid-cols-1 lg:grid-cols-3 gap-3 lg:gap-4">
             <div class="chart-card">
               <div class="chart-head">
                 <div>
-                  <h3 class="chart-title"><span class="chart-dot" style="background:#DC2626"></span>Sebaran Risiko per Level (Kategori RR)</h3>
+                  <h3 class="chart-title"><span class="chart-dot" style="background:#DC2626"></span>Sebaran Risiko per Level (Inherent Risk)</h3>
                 </div>
               </div>
               <div class="relative h-[320px]"><canvas id="chartSunAktual"></canvas></div>
@@ -1640,10 +1428,18 @@
             <div class="chart-card">
               <div class="chart-head">
                 <div>
-                  <h3 class="chart-title"><span class="chart-dot" style="background:#16A34A"></span>Sebaran Risiko per Level (Risiko Harapan)</h3>
+                  <h3 class="chart-title"><span class="chart-dot" style="background:#16A34A"></span>Sebaran Risiko per Level (Target)</h3>
                 </div>
               </div>
               <div class="relative h-[320px]"><canvas id="chartSunTarget"></canvas></div>
+            </div>
+            <div class="chart-card">
+              <div class="chart-head">
+                <div>
+                  <h3 class="chart-title"><span class="chart-dot" style="background:#0284C7"></span>Sebaran Risiko per Level (Risiko Harapan)</h3>
+                </div>
+              </div>
+              <div class="relative h-[320px]"><canvas id="chartSunHarapan"></canvas></div>
             </div>
           </div>
 
@@ -1810,7 +1606,7 @@
             class="text-xs py-2 px-2.5 bg-slate-50 border border-slate-200 rounded-xl text-slate-700 focus:outline-none focus:ring-2 focus:ring-[#FFF500]">
             <option value="ALL">Semua Efektivitas</option>
             <option value="Efektif">Efektif</option>
-            <option value="Cukup Efektif">Cukup Efektif</option>
+            <option value="Cukup Efektif">Efektif dengan pengecualian</option>
             <option value="Kelemahan Material">Kelemahan Material</option>
             <option value="-">Belum Diisi (-)</option>
           </select>
@@ -1885,7 +1681,6 @@
     <!-- VIEW 3: APPS SCRIPT (route: #/apps-script) -->
     <!-- VIEW: DATA EFEKTIVITAS -->
     <div id="view-data-efektivitas" class="view-content hidden space-y-4">
-      <h2 class="print-only print-section">Data Efektivitas</h2>
       <div class="flex items-center justify-between no-print">
         <button onclick="switchView('view-dashboard')"
           class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white hover:bg-amber-50/70 text-slate-800 hover:text-amber-800 text-xs font-semibold shadow-sm border border-slate-200 hover:border-amber-300 transition">
@@ -1901,14 +1696,14 @@
             <thead class="bg-slate-50 text-slate-700 uppercase text-[10px] tracking-wider border-b border-slate-200">
               <tr>
                 <th class="py-2.5 px-3 font-bold">Unit (PIC)</th>
-                <th class="py-2.5 px-3 font-bold text-center">Total Pengendalian</th>
-                <th class="py-2.5 px-3 font-bold text-center">Efektivitas Sudah Dinilai</th>
+                <th class="py-2.5 px-3 font-bold text-center">Total Rencana Tindak</th>
+                <th class="py-2.5 px-3 font-bold text-center">Efektivitas Sudah Diisi</th>
                 <th class="py-2.5 px-3 font-bold text-center">Efektif</th>
-                <th class="py-2.5 px-3 font-bold text-center">Cukup Efektif</th>
+                <th class="py-2.5 px-3 font-bold text-center">Efektif dengan Pengecualian</th>
                 <th class="py-2.5 px-3 font-bold text-center">Kelemahan Material</th>
-                <th class="py-2.5 px-3 font-bold text-center">Belum Dinilai</th>
-                <th class="py-2.5 px-3 font-bold text-center">Realisasi (H) Sudah</th>
-                <th class="py-2.5 px-3 font-bold text-center">Link Data Dukung Ada</th>
+                <th class="py-2.5 px-3 font-bold text-center">Belum Diisi</th>
+                <th class="py-2.5 px-3 font-bold text-center">Rencana Sudah Terealisasi</th>
+                <th class="py-2.5 px-3 font-bold text-center">Data Dukung Tersedia</th>
               </tr>
             </thead>
             <tbody id="efekKelengkapanBody" class="divide-y divide-slate-100 bg-white"></tbody>
@@ -1929,9 +1724,9 @@
             <button type="button" onclick="setEfekRencanaFilter('Kelemahan Material')" data-filter="Kelemahan Material" class="efek-rencana-filter-btn px-2.5 py-1 rounded-lg font-semibold bg-rose-50 text-rose-700 border border-rose-200">Kelemahan Material</button>
           </div>
         </div>
-        <p class="text-[11px] text-slate-500 leading-relaxed mb-1">Satu baris = satu rencana tindak pengendalian (kolom F). <b>Skor Risiko Harapan</b> = Ya bila skor
-          <b>Risiko Aktual (kolom P)</b> ≤ <b>Risiko Harapan (kolom Q)</b>; data P atau Q yang belum diisi dihitung Tidak.
-          Pencapaian target dan pelaksanaan pengendalian menggunakan isian kolom H. Ketersediaan data dukung = Ya jika link tersedia pada baris atau risiko × PIC yang sama.
+        <p class="text-[11px] text-slate-500 leading-relaxed mb-1">Satu baris = satu rencana tindak pengendalian. <b>Skor Risiko Harapan</b> = Ya bila skor
+          <b>Risiko Aktual</b> ≤ <b>Risiko Harapan</b>; skor yang belum diisi dihitung Tidak.
+          Pencapaian target dan pelaksanaan pengendalian = Ya bila realisasi pengendalian sudah diisi. Ketersediaan data dukung = Ya jika link tersedia pada baris atau risiko × PIC yang sama.
           Kategori dihitung otomatis berdasarkan empat kriteria dan tidak menggunakan penilaian efektivitas lama.</p>
         <p id="efekRencanaInfo" class="text-[11px] font-semibold text-slate-600 mb-2"></p>
         <div class="overflow-auto max-h-[calc(100vh-250px)] rounded-xl border border-slate-200 custom-scrollbar">
@@ -1943,7 +1738,7 @@
                 <th class="py-2.5 px-3 font-bold">PIC</th>
                 <th class="py-2.5 px-3 font-bold">Rencana Tindak Pengendalian</th>
                 <th class="py-2.5 px-3 font-bold text-center">Pencapaian Target</th>
-                <th class="py-2.5 px-3 font-bold text-center" title="Kolom P ≤ kolom Q, sheet Monitoring">Skor Risiko Harapan (P ≤ Q)</th>
+                <th class="py-2.5 px-3 font-bold text-center" title="Risiko Aktual ≤ Risiko Harapan">Skor Risiko Harapan (Aktual ≤ Harapan)</th>
                 <th class="py-2.5 px-3 font-bold text-center">Pelaksanaan Pengendalian</th>
                 <th class="py-2.5 px-3 font-bold text-center">Ketersediaan Data Dukung</th>
                 <th class="py-2.5 px-3 font-bold text-center">Efektivitas</th>
@@ -2073,7 +1868,7 @@
             class="px-2.5 py-1 rounded-lg text-xs font-bold bg-[#FFF500] text-slate-950 shadow-sm">R1</span>
           <div>
             <h3 id="hmModalKode" class="font-bold text-sm sm:text-base font-mono">Kode Risiko</h3>
-            <p class="text-xs text-yellow-200/90 font-semibold">Perbandingan Posisi Aktual &amp; Target (RR Itjen 2026)
+            <p class="text-xs text-yellow-200/90 font-semibold">Perbandingan Inherent Risk &amp; Target
             </p>
           </div>
         </div>
@@ -2095,7 +1890,7 @@
           <!-- Aktual -->
           <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
             <div class="flex items-center justify-between">
-              <span class="text-[11px] font-bold uppercase tracking-wider text-slate-600">Kategori RR</span>
+              <span class="text-[11px] font-bold uppercase tracking-wider text-slate-600">Inherent Risk</span>
               <span id="hmModalAktLevel" class="px-2 py-0.5 rounded-md text-[10px] font-bold">-</span>
             </div>
             <div class="text-xs text-slate-700 space-y-1">
@@ -2109,7 +1904,7 @@
           <!-- Target -->
           <div class="p-3.5 rounded-xl bg-emerald-50/40 border border-emerald-200 space-y-2">
             <div class="flex items-center justify-between">
-              <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-900">Target / Harapan</span>
+              <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-900">Target</span>
               <span id="hmModalTgtLevel" class="px-2 py-0.5 rounded-md text-[10px] font-bold">-</span>
             </div>
             <div class="text-xs text-slate-700 space-y-1">
@@ -2557,7 +2352,7 @@
       }
 
       const rawRencanaCount = flatRecords.filter(r => Boolean(r.rencana_tindak_pengendalian)).length;
-      const rawPelaksanaanCount = flatRecords.filter(r => Boolean(r.pengendalian_yang_sudah_dilakukan)).length;
+      const rawPelaksanaanCount = flatRecords.filter(r => Boolean(r.rencana_tindak_pengendalian) && String(r.rencana_tindak_pengendalian).trim() !== '-' && !r.rencana_dari_sel_atas && r.status_pengendalian === 'Sudah Dilakukan').length;
       const rawMitTambahanCount = flatRecords.filter(punyaJ).length;
 
       flatRecords = lengkapiRencana(flatRecords);
@@ -2899,37 +2694,6 @@
         if (tombol) tombol.style.display = 'none';
       }
     });
-
-    // ---------- Cetak PDF: satu dokumen berisi Dashboard + 3 tab ----------
-    function siapkanCetak() {
-      if (document.body.classList.contains('print-all')) return;
-      hmCloseAxisPopover();
-      document.body.classList.add('print-all');
-      const meta = document.getElementById('printMeta');
-      const diperbarui = (document.getElementById('lastUpdatedText') || {}).textContent || '';
-      if (meta) meta.textContent = `Dicetak ${new Date().toLocaleString('id-ID', { dateStyle: 'long', timeStyle: 'short' })} • ${diperbarui.replace(/^Terakhir diperbarui:\s*/, 'Data per ')}`;
-      // Panel sudah tampil dengan lebar cetak: ukur ulang grafik dan peta sebelum dicetak
-      Object.values(charts).concat(Object.values(sunCharts)).forEach(c => { if (c && c.resize) { c.resize(); c.update('none'); } });
-      hmLayout();
-      if (hmFocusNo) { hmCancelAnimation(); applyHmFocus(); }
-    }
-
-    function selesaiCetak() {
-      if (!document.body.classList.contains('print-all')) return;
-      document.body.classList.remove('print-all');
-      Object.values(charts).concat(Object.values(sunCharts)).forEach(c => { if (c && c.resize) c.resize(); });
-      hmLayout();
-      if (hmFocusNo) { hmCancelAnimation(); applyHmFocus(); }
-    }
-
-    function cetakLaporan() {
-      clearHmFocus();
-      siapkanCetak();
-      setTimeout(() => window.print(), 250);
-    }
-
-    window.addEventListener('beforeprint', siapkanCetak);
-    window.addEventListener('afterprint', selesaiCetak);
 
     function isDashboardActive() {
       const el = document.getElementById("view-dashboard");
@@ -3312,12 +3076,13 @@
         perPicMitTambahan[p].total++;
         if (punyaJ(r)) perPicMitTambahan[p].count++;
       });
-      const totalRencanaF = (appData.metadata && appData.metadata.total_rencana_kolom_f != null)
-        ? appData.metadata.total_rencana_kolom_f
-        : flat.filter(r => r.rencana_tindak_pengendalian && !r.rencana_dari_sel_atas).length;
-      const totalPelaksanaanH = (appData.metadata && appData.metadata.total_pelaksanaan_kolom_h != null)
-        ? appData.metadata.total_pelaksanaan_kolom_h
-        : flat.filter(r => r.pengendalian_yang_sudah_dilakukan).length;
+      // Pencapaian Target = rencana tindak pengendalian (RTP) yang sudah terealisasi / seluruh RTP.
+      // Angka ini sama dengan jumlah pada grafik "Realisasi Rencana Tindak per PIC".
+      // Baris realisasi yang tidak punya rencana sendiri (sel gabungan) tidak ikut dihitung.
+      const rtpRows = flat.filter(isRtp);
+      const totalRencanaF = rtpRows.length;
+      const totalPelaksanaanH = rtpRows.filter(isDone).length;
+      const realisasiTanpaRencana = flat.filter(r => !isRtp(r) && isDone(r)).length;
       const totalMitTambahan = flat.filter(punyaJ).length;
 
       // Efektivitas per Risiko (R1 - R24): gabungan sheet Efektivitas + evaluasi otomatis 4 kriteria
@@ -3368,7 +3133,7 @@
 
         const gaps = [];
         if (cTarget !== 'Ya') gaps.push(`Pencapaian Target: ${cTarget} (${hCount}/${totalRows} baris)`);
-        if (cSkor !== 'Ya') gaps.push(`Skor Risiko Harapan: ${cSkor}${skorAkt !== null && skorHar !== null ? ` (kolom P Aktual ${skorAkt} vs kolom Q Harapan ${skorHar})` : ''}`);
+        if (cSkor !== 'Ya') gaps.push(`Skor Risiko Harapan: ${cSkor}${skorAkt !== null && skorHar !== null ? ` (Aktual ${skorAkt} vs Harapan ${skorHar})` : ''}`);
         if (cPelaksanaan !== 'Ya') gaps.push(`Pelaksanaan Pengendalian: ${cPelaksanaan} (${hCount}/${totalRows} terlaksana)`);
         if (cDukung !== 'Ya') gaps.push(`Data Dukung: ${cDukung} (${iCount}/${totalRows} link tersedia)`);
 
@@ -3427,10 +3192,10 @@
           const dariSheet = false;
 
           const gaps = [];
-          if (cTarget !== 'Ya') gaps.push('target/realisasi (kolom H) belum diisi');
+          if (cTarget !== 'Ya') gaps.push('realisasi pengendalian belum diisi');
           if (cSkor !== 'Ya') {
-            if (sk.p === null || sk.q === null) gaps.push((sk.p === null && sk.q === null ? 'skor P dan Q belum diisi' : (sk.p === null ? 'skor P (aktual) belum diisi' : 'skor Q (harapan) belum diisi')) + ' (dihitung Tidak)');
-            else gaps.push(`skor aktual P=${sk.p} masih di atas harapan Q=${sk.q}`);
+            if (sk.p === null || sk.q === null) gaps.push((sk.p === null && sk.q === null ? 'skor aktual dan harapan belum diisi' : (sk.p === null ? 'skor aktual belum diisi' : 'skor harapan belum diisi')) + ' (dihitung Tidak)');
+            else gaps.push(`skor aktual ${sk.p} masih di atas skor harapan ${sk.q}`);
           }
           if (cDukung !== 'Ya') gaps.push('link data dukung belum ada');
           const terpenuhi = [cTarget, cSkor, cPelaksanaan, cDukung].filter(v => v === 'Ya').length;
@@ -3453,7 +3218,7 @@
       return {
         totalKode: risks.length,
         totalTitik, titikSudah, titikBelum: totalTitik - titikSudah,
-        totalRencanaF, totalPelaksanaanH, totalMitTambahan, totalBaris: flat.length,
+        totalRencanaF, totalPelaksanaanH, realisasiTanpaRencana, totalMitTambahan, totalBaris: flat.length,
         perPicMitTambahan,
         efekRisikoList, efekRisikoCounts,
         efekRencanaList, efekRencanaCounts,
@@ -3504,7 +3269,7 @@
       }
 
       renderHighlights(s);
-      renderEfekKelengkapan();
+      renderEfekKelengkapan(s);
       renderCharts(s);
       renderRiskHeatmaps();
       renderMatrixTable();
@@ -3513,32 +3278,30 @@
 
     function renderHighlights(s) {
       const el = document.getElementById("highlightStrip");
-      const units = s.unitKeys.map(u => {
-        const c = s.perUnit[u], tot = c.lengkap + c.progress + c.belum;
-        return {
-          name: shortUnit(u).replace(' (SIJ)', ''), tot, l: c.lengkap, b: c.belum,
-          pl: fmtPct(c.lengkap, tot), pb: fmtPct(c.belum, tot)
-        };
-      }).filter(u => u.tot > 0);
-      if (!units.length) { el.innerHTML = ''; return; }
+      // Dihitung dari rencana tindak pengendalian (RTP) per PIC, sama dengan grafik "Realisasi Rencana Tindak per PIC"
+      const pics = s.picOrder.map(p => {
+        const c = s.perPic[p] || { total: 0, sudah: 0 };
+        return { name: p, tot: c.total, sudah: c.sudah, belum: c.total - c.sudah, pct: fmtPct(c.sudah, c.total) };
+      }).filter(x => x.tot > 0);
+      if (!pics.length) { el.innerHTML = ''; return; }
 
-      const maxPct = Math.max(...units.map(u => u.pl));
-      const best = units.filter(u => u.pl === maxPct);
-      const low = units.filter(u => u.pb > 50).sort((x, y) => y.pb - x.pb);
+      const maxPct = Math.max(...pics.map(x => x.pct));
+      const best = pics.filter(x => x.pct === maxPct);
+      const low = pics.filter(x => x.pct < 50).sort((x, y) => x.pct - y.pct || y.belum - x.belum);
 
       const bestHtml = `
         <div class="hl-pill">
           <span class="hl-ico" style="background:#E8EEFB;color:#1E3A8A"><i class="fa-solid fa-arrow-trend-up"></i></span>
-          <span>Paling lengkap (${fmtId(maxPct)}% titik lengkap): ${best.map(u => `<b>${esc(u.name)}</b>`).join(', ')}</span>
+          <span>Realisasi rencana tindak tertinggi (${fmtId(maxPct)}%): ${best.map(x => `<b>${esc(x.name)}</b> ${x.sudah}/${x.tot}`).join(', ')}</span>
         </div>`;
       const lowHtml = low.length ? `
         <div class="hl-pill">
           <span class="hl-ico" style="background:#FFE4E6;color:#BE123C"><i class="fa-solid fa-flag"></i></span>
-          <span>Perlu perhatian (lebih dari separuh titik belum dimulai): ${low.map(u => `<b>${esc(u.name)}</b> ${fmtId(u.pb)}% (${u.b} titik)`).join(', ')}</span>
+          <span>Perlu perhatian (realisasi rencana tindak di bawah 50%): ${low.map(x => `<b>${esc(x.name)}</b> ${fmtId(x.pct)}% (${x.belum} dari ${x.tot} belum terealisasi)`).join(', ')}</span>
         </div>` : `
         <div class="hl-pill">
           <span class="hl-ico" style="background:#E8EEFB;color:#1E3A8A"><i class="fa-solid fa-circle-check"></i></span>
-          <span>Tidak ada unit dengan lebih dari separuh titik yang belum dimulai.</span>
+          <span>Semua PIC sudah merealisasikan 50% atau lebih rencana tindaknya.</span>
         </div>`;
       el.innerHTML = bestHtml + lowHtml;
     }
@@ -3696,6 +3459,8 @@
         const pg = keys.map(u => s.perUnit[u].progress);
         const bl = keys.map(u => s.perUnit[u].belum);
         const tot = keys.map((u, i) => lk[i] + pg[i] + bl[i]);
+        const chipU = document.getElementById('unitTotalChip');
+        if (chipU) chipU.textContent = `(total ${tot.reduce((a, b) => a + b, 0)} titik mitigasi)`;
 
         charts.unit = new Chart(unitEl.getContext("2d"), {
           type: 'bar',
@@ -3923,7 +3688,7 @@
               const picName = pics[hit.index];
               const efekVal = ['Efektif', 'Cukup Efektif', 'Kelemahan Material', '-'][hit.datasetIndex];
               const efekLabel = efekVal === '-' ? 'Belum diisi' : (efekVal === 'Cukup Efektif' ? 'Efektif dengan pengecualian' : efekVal);
-              filterByIrat(picName, { efek: efekVal, label: `Kategori kolom R: ${picName} • ${efekLabel}` });
+              filterByIrat(picName, { efek: efekVal, label: `Efektivitas: ${picName} • ${efekLabel}`, onlyRencanaItems: true });
             },
             onHover: hover,
             plugins: {
@@ -4056,7 +3821,7 @@
             onClick: (e, els) => {
               if (!els || !els.length) return;
               const picName = pics[els[0].index];
-              filterByIrat(picName, { label: `Mitigasi Tambahan: ${picName}` });
+              filterByIrat(picName, { label: `Mitigasi Tambahan: ${picName}`, mitTambahan: true });
             },
             onHover: hover,
             plugins: {
@@ -4127,7 +3892,7 @@
           <td class="py-2.5 px-3 font-semibold whitespace-nowrap">${esc(x.pic)}</td>
           <td class="py-2.5 px-3 text-slate-700 text-[11px] leading-relaxed min-w-[260px]">${esc(x.teks)}</td>
           <td class="py-2.5 px-3 text-center">${crit(x.cTarget)}</td>
-          <td class="py-2.5 px-3 text-center">${crit(x.cSkor)}${x.skorP !== null && x.skorQ !== null ? `<div class="text-[10px] text-slate-400 mt-0.5">P ${x.skorP} → Q ${x.skorQ}</div>` : ''}</td>
+          <td class="py-2.5 px-3 text-center">${crit(x.cSkor)}${x.skorP !== null && x.skorQ !== null ? `<div class="text-[10px] text-slate-400 mt-0.5">Aktual ${x.skorP} → Harapan ${x.skorQ}</div>` : ''}</td>
           <td class="py-2.5 px-3 text-center">${crit(x.cPelaksanaan)}</td>
           <td class="py-2.5 px-3 text-center">${crit(x.cDukung)}</td>
           <td class="py-2.5 px-3 text-center">${kat(x.kategori)}<div class="text-[10px] text-slate-400 mt-0.5">${x.terpenuhi}/4 kriteria</div></td>
@@ -4135,25 +3900,28 @@
         </tr>`).join('');
     }
 
-    function renderEfekKelengkapan() {
+    function renderEfekKelengkapan(st) {
       const body = document.getElementById('efekKelengkapanBody');
       if (!body || !appData) return;
-      const per = {};
-      let tot = 0, nilai = 0;
-      (appData.risks || []).forEach(r => Object.entries(r.pic_mitigasi || {}).forEach(([pic, m]) => {
-        const e = per[pic] = per[pic] || { total: 0, dinilai: 0, efektif: 0, cukup: 0, kelemahan: 0, belum: 0, real: 0, dukung: 0 };
-        const c = efekClass(m.efektivitas);
-        e.total++; tot++;
-        e[c]++;
-        if (c !== 'belum') { e.dinilai++; nilai++; }
-        if (m.status === 'Sudah Dilakukan') e.real++;
-        if (m.link_dukung && String(m.link_dukung).trim() !== '-') e.dukung++;
-      }));
-      const order = (appData.metadata && appData.metadata.daftar_semua_pic) || Object.keys(per);
+      st = st || computeStats();
+      // Satuan hitung = rencana tindak pengendalian (RTP), sama dengan grafik Realisasi per PIC dan Efektivitas per PIC.
+      const order = st.picOrder.filter(p => (st.perPic[p] || {}).total > 0 || st.perPicEfek[p]);
+      const dukungPic = {};
+      (st.efekRencanaList || []).forEach(x => { if (x.cDukung === 'Ya') dukungPic[x.pic] = (dukungPic[x.pic] || 0) + 1; });
+      const baris = order.map(p => {
+        const pe = st.perPicEfek[p] || { efektif: 0, cukup: 0, kelemahan: 0, belum: 0 };
+        const total = (st.perPic[p] || {}).total || 0;
+        return {
+          pic: p, total,
+          dinilai: pe.efektif + pe.cukup + pe.kelemahan,
+          efektif: pe.efektif, cukup: pe.cukup, kelemahan: pe.kelemahan, belum: pe.belum,
+          real: (st.perPic[p] || {}).sudah || 0, dukung: dukungPic[p] || 0
+        };
+      });
+      const jml = k => baris.reduce((n, e) => n + e[k], 0);
+      const tot = { pic: 'Total', total: jml('total'), dinilai: jml('dinilai'), efektif: jml('efektif'), cukup: jml('cukup'), kelemahan: jml('kelemahan'), belum: jml('belum'), real: jml('real'), dukung: jml('dukung') };
       const cell = (n, t, warn) => `<td class="py-2 px-3 text-center tabular-nums ${warn ? 'text-rose-700 font-bold' : ''}">${n}${t != null ? `<span class="text-slate-400 font-normal"> / ${t}</span>` : ''}</td>`;
-      body.innerHTML = order.filter(p => per[p]).map(p => {
-        const e = per[p];
-        return `<tr><td class="py-2 px-3 font-bold whitespace-nowrap">${esc(p)}</td>
+      const rowHtml = (e, tebal) => `<tr class="${tebal ? 'bg-slate-50 font-extrabold' : ''}"><td class="py-2 px-3 font-bold whitespace-nowrap">${esc(e.pic)}</td>
           <td class="py-2 px-3 text-center tabular-nums">${e.total}</td>
           ${cell(e.dinilai, e.total, e.dinilai < e.total)}
           <td class="py-2 px-3 text-center tabular-nums">${e.efektif}</td>
@@ -4162,13 +3930,14 @@
           <td class="py-2 px-3 text-center tabular-nums ${e.belum ? 'text-rose-700 font-bold' : ''}">${e.belum}</td>
           ${cell(e.real, e.total, e.real < e.total)}
           ${cell(e.dukung, e.total, e.dukung < e.total)}</tr>`;
-      }).join('');
+      body.innerHTML = baris.map(e => rowHtml(e, false)).join('') + rowHtml(tot, true);
       const note = document.getElementById('efekKelengkapanNote');
       if (note) {
-        const kosong = order.filter(p => per[p] && per[p].dinilai === 0);
-        note.innerHTML = `Nilai efektivitas rendah terutama karena <b>${tot - nilai} dari ${tot}</b> pengendalian (risiko × PIC) <b>belum dinilai</b> (kolom Efektivitas Pengendalian di sheet monitoring masih kosong atau "-"). `
+        const kosong = baris.filter(e => e.total > 0 && e.dinilai === 0).map(e => e.pic);
+        note.innerHTML = `Satuan hitung: <b>${tot.total} rencana tindak pengendalian</b>, sama dengan grafik Realisasi dan Efektivitas per PIC. `
+          + `Angka Efektif sampai Belum Diisi memakai penilaian efektivitas yang diisi unit; <b>${tot.belum} dari ${tot.total}</b> rencana belum dinilai. `
           + (kosong.length ? `Unit yang belum menilai sama sekali: <b>${kosong.map(esc).join(', ')}</b>. ` : '')
-          + `Angka merah di tabel menunjukkan isian yang belum lengkap. Kolom "Unit yang belum mengisi" pada tabel per risiko di bawah merinci unit mana per risiko.`;
+          + `Angka merah menunjukkan isian yang belum lengkap. Tabel kategori berdasarkan empat kriteria ada di bagian bawah halaman ini.`;
       }
     }
 
@@ -4242,30 +4011,30 @@
 
     // Empat peta, semuanya per risiko (R1 - R24)
     const HM_SRC = {
-      aktual: 'Kategori RR: sheet RR Itjen 2026, kolom Kemungkinan, Dampak, Skor dan Kategori (S–V)',
-      realisasi: 'Realisasi: sheet Monitoring, kolom P (Risiko Aktual)',
-      target: 'Risiko Harapan: sheet RR Itjen 2026, kolom AD–AG'
+      aktual: 'Inherent Risk: sheet RR Itjen 2026 (Kemungkinan, Dampak, Skor, Kategori)',
+      realisasi: 'Aktual: sheet Monitoring (Risiko Aktual)',
+      target: 'Target: sheet RR Itjen 2026 (Kemungkinan, Dampak, Skor, Kategori)'
     };
     // Enam peta dalam tiga pasangan perbandingan (vs). Klik nomor risiko membuka pop out pasangannya.
     const HM_MAPS = [
       { mode: 'm1', box: 'heatmapM1', dot: '#DC2626', title: '1. Inherent Risk', short: '1. Inherent',
         from: null, to: 'aktual', toName: 'Inherent', kolom: '',
-        asal: 'Risiko bawaan sebelum ada pengendalian. Sumber: sheet RR Itjen 2026 kolom S–V (Kemungkinan, Dampak, Skor, Kategori).' },
+        asal: 'Risiko bawaan sebelum ada pengendalian. Sumber: sheet RR Itjen 2026 (Kemungkinan, Dampak, Skor, Kategori).' },
       { mode: 'm2', box: 'heatmapM2', dot: '#16A34A', title: '2. Target', short: '2. Target',
         from: null, to: 'target', toName: 'Target', kolom: '',
-        asal: 'Target skor risiko yang ditetapkan organisasi. Sumber: sheet RR Itjen 2026 kolom AD–AG (Kemungkinan, Dampak, Skor, Kategori).' },
+        asal: 'Target skor risiko yang ditetapkan organisasi. Sumber: sheet RR Itjen 2026 (Kemungkinan, Dampak, Skor, Kategori).' },
       { mode: 'm3', box: 'heatmapM3', dot: '#16A34A', title: '3. Target (Expected Residual Risk)', short: '3. Target',
         from: null, to: 'target', toName: 'Target', kolom: '',
-        asal: 'Target skor risiko yang ditetapkan organisasi. Sumber: sheet RR Itjen 2026 kolom AD–AG (Kemungkinan, Dampak, Skor, Kategori).' },
+        asal: 'Target skor risiko yang ditetapkan organisasi. Sumber: sheet RR Itjen 2026 (Kemungkinan, Dampak, Skor, Kategori).' },
       { mode: 'm4', box: 'heatmapM4', dot: '#0284C7', title: '4. Risiko Harapan', short: '4. Harapan',
         from: null, to: 'harapan', toName: 'Harapan', kolom: 'Q',
-        asal: 'Risiko sisa yang diharapkan unit setelah seluruh rencana tindak selesai. Sumber: sheet Monitoring kolom Q (bila beberapa PIC mengisi dipakai skor terendah).' },
+        asal: 'Risiko sisa yang diharapkan unit setelah seluruh rencana tindak selesai. Sumber: sheet Monitoring, Risiko Harapan (bila beberapa PIC mengisi dipakai skor terendah).' },
       { mode: 'm5', box: 'heatmapM5', dot: '#DC2626', title: '5. Inherent Risk', short: '5. Inherent',
         from: null, to: 'aktual', toName: 'Inherent', kolom: '',
-        asal: 'Risiko bawaan sebelum ada pengendalian. Sumber: sheet RR Itjen 2026 kolom S–V (Kemungkinan, Dampak, Skor, Kategori).' },
+        asal: 'Risiko bawaan sebelum ada pengendalian. Sumber: sheet RR Itjen 2026 (Kemungkinan, Dampak, Skor, Kategori).' },
       { mode: 'm6', box: 'heatmapM6', dot: '#0284C7', title: '6. Risiko Harapan', short: '6. Harapan',
         from: null, to: 'harapan', toName: 'Harapan', kolom: 'Q',
-        asal: 'Risiko sisa yang diharapkan unit setelah seluruh rencana tindak selesai. Sumber: sheet Monitoring kolom Q (bila beberapa PIC mengisi dipakai skor terendah).' }
+        asal: 'Risiko sisa yang diharapkan unit setelah seluruh rencana tindak selesai. Sumber: sheet Monitoring, Risiko Harapan (bila beberapa PIC mengisi dipakai skor terendah).' }
     ];
     const HM_GROUPS = [
       { title: 'Inherent Risk vs Target', maps: [0, 1] },
@@ -4325,7 +4094,7 @@
       container.innerHTML = html;
     }
 
-    // ---------- Realisasi dari kolom P (Monitoring) ----------
+    // ---------- Realisasi (Risiko Aktual, sheet Monitoring) ----------
     function hmDistSeg(p, a, b) {
       const dx = b.k - a.k, dy = b.d - a.d, l2 = dx * dx + dy * dy;
       let t = l2 ? ((p.k - a.k) * dx + (p.d - a.d) * dy) / l2 : 0;
@@ -4333,9 +4102,9 @@
       return Math.hypot(p.k - (a.k + t * dx), p.d - (a.d + t * dy));
     }
 
-    // Nilai kolom P berupa "K x D" (mis. "2 - Kemungkinan Kecil x 2 - Kecil") atau skor saja (mis. 9.0).
+    // Nilai Risiko Aktual berupa "K x D" (mis. "2 - Kemungkinan Kecil x 2 - Kecil") atau skor saja (mis. 9.0).
     // Bila lebih dari satu PIC mengisi, dipakai skor tertinggi. Skor saja diletakkan pada sel ber-skor sama
-    // yang paling dekat dengan jalur Kategori RR → Risiko Harapan.
+    // yang paling dekat dengan jalur Inherent Risk → Risiko Harapan.
     function hmRealisasi(no, a, t, flat, field = 'risiko_aktual', terendah = false) {
       const cand = [];
       flat.filter(r => r.no_risiko === no).forEach(r => {
@@ -4378,7 +4147,7 @@
       });
     }
 
-    // Tabel skor risiko: Kategori RR | Realisasi | Risiko Harapan, diwarnai sesuai peta
+    // Tabel skor risiko: Inherent Risk | Aktual | Risiko Harapan | Target, diwarnai sesuai peta
     function renderPetaTable(items) {
       const box = document.getElementById('petaTableBody');
       if (!box) return;
@@ -4463,13 +4232,19 @@
       return `<svg viewBox="0 0 ${W} ${H.toFixed(0)}" class="hm-donut" role="img" aria-label="Distribusi risiko per level">${slices}${leads}${texts}</svg>`;
     }
 
+    // Tiga peta unik untuk ringkasan & pie (peta 3 = peta 2, peta 5 = peta 1, peta 6 = peta 4)
+    const HM_UNIK = [
+      { mode: 'm1', label: 'Inherent Risk' },
+      { mode: 'm2', label: 'Target' },
+      { mode: 'm4', label: 'Risiko Harapan' }
+    ];
     let hmDonutMode = 'm1';
     function hmSetDonutMode(m) { hmDonutMode = m; renderPetaDonuts(window._lastExpandedPetaItems || []); }
 
     function renderPetaDonuts(items) {
       const elL = document.getElementById('donutLevel'), tabs = document.getElementById('donutLevelTabs');
       if (!elL) return;
-      tabs.innerHTML = HM_MAPS.map(m => `<button type="button" onclick="hmSetDonutMode('${m.mode}')" class="${m.mode === hmDonutMode ? 'is-on' : ''}">${m.short}</button>`).join('');
+      tabs.innerHTML = HM_UNIK.map(m => `<button type="button" onclick="hmSetDonutMode('${m.mode}')" class="${m.mode === hmDonutMode ? 'is-on' : ''}">${m.label}</button>`).join('');
       const num = n => parseInt(String(n).replace(/\D/g, ''), 10) || 0;
       const g = hmBuildGridData(items, hmDonutMode);
       const order = ['VH', 'H', 'M', 'L', 'VL'];
@@ -4491,7 +4266,7 @@
           const tampil = items.filter(it => it[m.mode]).length;
           const hilang = items.filter(it => !it[m.mode]).map(it => it.no).sort((x, y) => num(x) - num(y));
           let catatan = `<b>${tampil} dari ${items.length} risiko</b> tampil pada peta ini.`;
-          if (m.kolom && hilang.length) catatan += ` Belum terisi di kolom ${m.kolom} (tidak tampil): ${hilang.map(esc).join(', ')}.`;
+          if (m.kolom && hilang.length) catatan += ` Belum terisi (tidak tampil): ${hilang.map(esc).join(', ')}.`;
           return `<div class="chart-card hm-card">
             <div class="chart-head">
               <div><h3 class="chart-title"><span class="chart-dot" style="background:${m.dot}"></span>${esc(m.title)}</h3></div>
@@ -4509,15 +4284,15 @@
       const strip = document.getElementById('petaSummaryStrip');
       if (strip) {
         const cnt = {};
-        HM_MAPS.forEach(m => { cnt[m.mode] = hmBuildGridData(items, m.mode).levelCounts; });
+        HM_UNIK.forEach(m => { cnt[m.mode] = hmBuildGridData(items, m.mode).levelCounts; });
         const keys = ['VH', 'H', 'M', 'L', 'VL'];
         strip.className = 'hm-sum';
         strip.innerHTML = `
-          <div class="hm-sum-head"><span></span>${HM_MAPS.map(m => `<span title="${esc(m.title)}">${esc(m.short)}</span>`).join('')}</div>` +
+          <div class="hm-sum-head"><span></span>${HM_UNIK.map(m => `<span>${esc(m.label)}</span>`).join('')}</div>` +
           keys.map(k => {
             const lv = HM_LEVELS[k];
             return `<div class="hm-sum-row"><span class="hm-sum-lv" style="background:${lv.bg};color:${lv.fg}">${esc(lv.short)}</span>` +
-              HM_MAPS.map(m => `<span class="hm-sum-n">${cnt[m.mode][k]}</span>`).join('') + `</div>`;
+              HM_UNIK.map(m => `<span class="hm-sum-n">${cnt[m.mode][k]}</span>`).join('') + `</div>`;
           }).join('');
       }
 
@@ -4541,7 +4316,7 @@
       if (!window.Chart) return;
       const order = ['VH', 'H', 'M', 'L', 'VL'];
 
-      [['aktual', 'chartSunAktual', 'Kategori RR'], ['target', 'chartSunTarget', 'Risiko Harapan']].forEach(([mode, id, title]) => {
+      [['aktual', 'chartSunAktual', 'Inherent Risk'], ['target', 'chartSunTarget', 'Target'], ['harapan', 'chartSunHarapan', 'Risiko Harapan']].forEach(([mode, id, title]) => {
         const el = document.getElementById(id);
         if (!el) return;
         const list = [];
@@ -4639,7 +4414,7 @@
           data: { labels: list.map(x => x.it.no), datasets: [outer, inner] },
           options: {
             responsive: true, maintainAspectRatio: false, cutout: '22%', rotation: 0,
-            layout: { padding: { top: 30, bottom: 30, left: 64, right: 64 } },
+            layout: { padding: { top: 30, bottom: 30, left: 44, right: 44 } },
             animation: { duration: 500 },
             onHover: (e, els) => { e.native.target.style.cursor = els.some(x => x.datasetIndex === 0) ? 'pointer' : 'default'; },
             onClick: (e, els) => {
@@ -4709,7 +4484,7 @@
     function hmScrollKePeta() {
       const nav = document.getElementById('dashTabNav');
       const header = document.querySelector('header');
-      if (!nav || document.body.classList.contains('print-all')) return;
+      if (!nav) return;
       const top = nav.getBoundingClientRect().top + window.scrollY - (header ? header.offsetHeight : 0) - 8;
       window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
     }
@@ -4829,8 +4604,8 @@
       const panah = '<i class="fa-solid fa-arrow-right text-[10px]"></i>';
       document.getElementById('hmFocusText').innerHTML = `
         <p class="font-extrabold text-[#FFF500]">${esc(item.no)} • ${esc(item.kode_risiko)}</p>
-        <p class="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1"><span>1 Inherent: ${desc(item.aktual)}</span>${panah}<span>2 Aktual (P): ${desc(item.realisasi)}</span>${panah}<span>3 Harapan (Q): ${desc(item.harapan)}</span></p>
-        <p class="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1"><span>1 Inherent</span>${panah}<span>4 Target Skor: ${desc(item.target)}</span></p>`;
+        <p class="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1"><span>Inherent Risk: ${desc(item.aktual)}</span>${panah}<span>Aktual: ${desc(item.realisasi)}</span>${panah}<span>Risiko Harapan: ${desc(item.harapan)}</span></p>
+        <p class="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1"><span>Inherent Risk</span>${panah}<span>Target: ${desc(item.target)}</span></p>`;
       document.getElementById('hmFocusBar').classList.remove('hidden');
     }
 
@@ -5255,6 +5030,7 @@
       drilldownFilter = {
         titikStatus: opts.titikStatus || null,
         onlyRencanaItems: Boolean(opts.onlyRencanaItems),
+        mitTambahan: Boolean(opts.mitTambahan),
         label: opts.label || ''
       };
       applyFilters();
@@ -5289,7 +5065,7 @@
             const badge = titikBadge(r.no, pic);
 
             const efekTag = (mit.efektivitas && mit.efektivitas !== '-')
-              ? `<span class="block text-[9px] mt-1 font-semibold text-blue-700 bg-blue-50 px-1 py-0.2 rounded">${esc(mit.efektivitas)}</span>`
+              ? `<span class="block text-[9px] mt-1 font-semibold text-blue-700 bg-blue-50 px-1 py-0.2 rounded">${esc(String(mit.efektivitas).replace('Cukup Efektif', 'Efektif dengan pengecualian'))}</span>`
               : '';
 
             const previewText = (mit.pengendalian_dilakukan)
@@ -5324,7 +5100,7 @@
             const badge = titikBadge(r.no, sPic);
 
             const efekTag = (mit.efektivitas && mit.efektivitas !== '-')
-              ? `<span class="block text-[9px] mt-1 font-semibold text-blue-700 bg-blue-50 px-1 py-0.2 rounded">${esc(mit.efektivitas)}</span>`
+              ? `<span class="block text-[9px] mt-1 font-semibold text-blue-700 bg-blue-50 px-1 py-0.2 rounded">${esc(String(mit.efektivitas).replace('Cukup Efektif', 'Efektif dengan pengecualian'))}</span>`
               : '';
 
             const previewText = (mit.pengendalian_dilakukan)
@@ -5469,12 +5245,20 @@
           (titikStatusMap[r.no_risiko + '|' + r.pic_mitigasi] || 'belum') === drilldownFilter.titikStatus;
 
         const matchRencanaItem = !drilldownFilter.onlyRencanaItems || isRtp(r);
+        const matchMit = !drilldownFilter.mitTambahan || punyaJ(r);
 
-        return matchSearch && matchPic && matchStatus && matchEfek && matchTitik && matchRencanaItem;
+        return matchSearch && matchPic && matchStatus && matchEfek && matchTitik && matchRencanaItem && matchMit;
       });
 
       updateDrilldownBanner();
       renderDetailTable(filtered);
+      const rtpTampil = filtered.filter(isRtp).length;
+      const tanpaRencana = filtered.filter(r => !isRtp(r)).length;
+      const info = document.getElementById("tableCountInfo");
+      if (info && filtered.length) {
+        info.textContent = `Menampilkan ${filtered.length} baris data: ${rtpTampil} rencana tindak pengendalian (${filtered.filter(r => isRtp(r) && isDone(r)).length} sudah terealisasi)`
+          + (tanpaRencana ? `, ${tanpaRencana} baris tanpa rencana tindak sendiri (tidak dihitung pada grafik rencana tindak)` : '');
+      }
     }
 
     function resetFilters() {
@@ -5540,7 +5324,7 @@
         statusBadge.className = "inline-block mt-0.5 px-2.5 py-1 rounded-md text-xs font-bold bg-rose-100 text-rose-800 border border-rose-200";
       }
 
-      document.getElementById("modalEfektivitasBadge").textContent = record.efektivitas_pengendalian || "-";
+      document.getElementById("modalEfektivitasBadge").textContent = String(record.efektivitas_pengendalian || "-").replace("Cukup Efektif", "Efektif dengan pengecualian");
 
       const textRencana = record.rencana_tindak_pengendalian || "Belum ada rencana tindak pengendalian.";
       document.getElementById("modalRencanaText").textContent = textRencana;
