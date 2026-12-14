@@ -1401,7 +1401,7 @@
             <table class="pt-table">
               <thead><tr>
                 <th>Risiko</th><th class="pt-left">Uraian Risiko</th>
-                <th>Inherent<br>Risk</th><th>Aktual</th><th>Risiko<br>Harapan</th><th>Target</th>
+                <th>Inherent<br>Risk</th><th>Risiko<br>Harapan</th><th>Target</th>
               </tr></thead>
               <tbody id="petaTableBody"></tbody>
             </table>
@@ -4162,7 +4162,7 @@
       box.innerHTML = rows.map(it => `<tr>
           <td class="pt-no">${esc(it.no)}</td>
           <td class="pt-ur">${esc(it.uraian_risiko || '')}</td>
-          ${['aktual', 'realisasi', 'harapan', 'target'].map(m => cell(it, m)).join('')}
+          ${['aktual', 'harapan', 'target'].map(m => cell(it, m)).join('')}
         </tr>`).join('');
     }
 
