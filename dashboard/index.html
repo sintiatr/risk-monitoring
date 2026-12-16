@@ -4994,20 +4994,11 @@
       ctx.fillStyle = '#0F172A';
       ctx.font = `800 20px ${FONT}`;
       const map = HM_MAPS.find(m => m.mode === mode) || HM_MAPS[0];
-      ctx.fillText(map.ket || map.title, 32, 40);
+      // Judul peta di tengah (tanpa nomor peta dan tanpa keterangan sumber)
       ctx.save();
-      ctx.textAlign = 'right'; ctx.fillStyle = '#64748B'; ctx.font = `700 12px ${FONT}`;
-      ctx.fillText(`Peta ${map.title.split('.')[0]} • ITJEN KESDM`, W - 32, 40);
+      ctx.textAlign = 'center';
+      ctx.fillText(map.ket || map.title, W / 2, 44);
       ctx.restore();
-      ctx.fillStyle = '#64748B';
-      ctx.font = `500 12px ${FONT}`;
-      ctx.font = `500 11px ${FONT}`;
-      {
-        const kata = map.asal.split(' '); const baris = []; let cur = '';
-        kata.forEach(w => { const t = cur ? cur + ' ' + w : w; if (ctx.measureText(t).width > 916 && cur) { baris.push(cur); cur = w; } else cur = t; });
-        if (cur) baris.push(cur);
-        baris.slice(0, 2).forEach((ln, i) => ctx.fillText(ln, 32, 58 + i * 14));
-      }
 
       // Legend
       let lx = 32;
@@ -5171,10 +5162,9 @@
       const ctx = out.getContext('2d');
       ctx.scale(scale, scale);
       ctx.fillStyle = '#FFFFFF'; ctx.fillRect(0, 0, W * 2 + gapW, headH + H);
-      ctx.fillStyle = '#0F172A'; ctx.font = `800 22px ${FONT}`; ctx.textBaseline = 'alphabetic';
-      ctx.fillText(`Perbandingan Peta Risiko: ${g.title} — ITJEN KESDM`, 32, 38);
-      ctx.fillStyle = '#64748B'; ctx.font = `600 12px ${FONT}`;
-      ctx.fillText(`${maps[0].ket}  |  ${maps[1].ket}`, 32, 56);
+      ctx.fillStyle = '#0F172A'; ctx.font = `800 22px ${FONT}`; ctx.textBaseline = 'alphabetic'; ctx.textAlign = 'center';
+      ctx.fillText(`Perbandingan Peta Risiko: ${g.title}`, (W * 2 + gapW) / 2, 40);
+      ctx.textAlign = 'left';
       ctx.drawImage(cs[0], 0, headH, W, H);
       ctx.drawImage(cs[1], W + gapW, headH, W, H);
       ctx.fillStyle = '#E2E8F0'; ctx.fillRect(W, headH, gapW, H);
