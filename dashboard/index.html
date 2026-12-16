@@ -3455,7 +3455,9 @@
           const q = c => (node.querySelector(c) || {}).textContent || '';
           label = `${q('.name')}: ${q('.num')} (${q('.pct')})`;
         } else {
-          label = Array.from(node.children).filter(x => x !== dot).map(x => x.textContent.trim()).join(' ');
+          // Legend unduhan grafik batang: hanya nama kategori, tanpa angka jumlah
+          label = Array.from(node.children).filter(x => x !== dot && x.tagName !== 'B').map(x => x.textContent.trim()).join(' ')
+            .replace(/\s*\(\d+\)\s*$/, '');
         }
         out.push({ color, label });
       });
