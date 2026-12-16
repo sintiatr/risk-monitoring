@@ -1009,6 +1009,9 @@
     .hm-pop-shell .hm-cell.is-src, .hm-pop-shell .hm-cell.is-dst { box-shadow: inset 0 0 0 3px #0F172A !important; }
     .hm-pop-arrow { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 8; overflow: visible; }
     .hm-pop-note { padding: 0 14px 12px; font-size: 11.5px; color: #475569; }
+    .hm-grup { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .hm-grup-dl { font-size: 11px; font-weight: 700; color: #1E3A8A; background: #fff; border: 1px solid #CBD5E1; border-radius: 8px; padding: 4px 10px; cursor: pointer; white-space: nowrap; }
+    .hm-grup-dl:hover { background: #E8EEFB; border-color: #1E3A8A; }
     .hm-grup { grid-column: 1 / -1; font-size: 13px; font-weight: 800; color: #0F172A; background: #F1F5F9; border-left: 4px solid #0F172A; border-radius: 8px; padding: 6px 12px; margin-top: 4px; }
   </style>
 </head>
@@ -4145,22 +4148,22 @@
     };
     // Enam peta dalam tiga pasangan perbandingan (vs). Klik nomor risiko membuka pop out pasangannya.
     const HM_MAPS = [
-      { mode: 'm1', box: 'heatmapM1', dot: '#DC2626', title: '1. Inherent Risk', short: '1. Inherent',
+      { mode: 'm1', ket: 'Peta Actual Risk (Inherent Risk)', box: 'heatmapM1', dot: '#DC2626', title: '1. Inherent Risk', short: '1. Inherent',
         from: null, to: 'aktual', toName: 'Inherent', kolom: '',
         asal: 'Risiko bawaan sebelum ada pengendalian. Sumber: sheet RR Itjen 2026 (Kemungkinan, Dampak, Skor, Kategori).' },
-      { mode: 'm2', box: 'heatmapM2', dot: '#16A34A', title: '2. Target', short: '2. Target',
+      { mode: 'm2', ket: 'Peta Risiko Target', box: 'heatmapM2', dot: '#16A34A', title: '2. Target', short: '2. Target',
         from: null, to: 'target', toName: 'Target', kolom: '',
         asal: 'Target skor risiko yang ditetapkan organisasi. Sumber: sheet RR Itjen 2026 (Kemungkinan, Dampak, Skor, Kategori).' },
-      { mode: 'm3', box: 'heatmapM3', dot: '#16A34A', title: '3. Target (Expected Residual Risk)', short: '3. Target',
+      { mode: 'm3', ket: 'Peta Risiko Target', box: 'heatmapM3', dot: '#16A34A', title: '3. Target (Expected Residual Risk)', short: '3. Target',
         from: null, to: 'target', toName: 'Target', kolom: '',
         asal: 'Target skor risiko yang ditetapkan organisasi. Sumber: sheet RR Itjen 2026 (Kemungkinan, Dampak, Skor, Kategori).' },
-      { mode: 'm4', box: 'heatmapM4', dot: '#0284C7', title: '4. Risiko Harapan', short: '4. Harapan',
+      { mode: 'm4', ket: 'Peta Risiko Harapan', box: 'heatmapM4', dot: '#0284C7', title: '4. Risiko Harapan', short: '4. Harapan',
         from: null, to: 'harapan', toName: 'Harapan', kolom: 'Q',
         asal: 'Risiko sisa yang diharapkan unit setelah seluruh rencana tindak selesai. Sumber: sheet Monitoring, Risiko Harapan (bila beberapa PIC mengisi dipakai skor terendah).' },
-      { mode: 'm5', box: 'heatmapM5', dot: '#DC2626', title: '5. Inherent Risk', short: '5. Inherent',
+      { mode: 'm5', ket: 'Peta Actual Risk (Inherent Risk)', box: 'heatmapM5', dot: '#DC2626', title: '5. Inherent Risk', short: '5. Inherent',
         from: null, to: 'aktual', toName: 'Inherent', kolom: '',
         asal: 'Risiko bawaan sebelum ada pengendalian. Sumber: sheet RR Itjen 2026 (Kemungkinan, Dampak, Skor, Kategori).' },
-      { mode: 'm6', box: 'heatmapM6', dot: '#0284C7', title: '6. Risiko Harapan', short: '6. Harapan',
+      { mode: 'm6', ket: 'Peta Risiko Harapan', box: 'heatmapM6', dot: '#0284C7', title: '6. Risiko Harapan', short: '6. Harapan',
         from: null, to: 'harapan', toName: 'Harapan', kolom: 'Q',
         asal: 'Risiko sisa yang diharapkan unit setelah seluruh rencana tindak selesai. Sumber: sheet Monitoring, Risiko Harapan (bila beberapa PIC mengisi dipakai skor terendah).' }
     ];
@@ -4406,7 +4409,7 @@
             <p class="hm-catatan">${catatan}</p>
           </div>`;
         };
-        wrap.innerHTML = HM_GROUPS.map(g => `<div class="hm-grup">${esc(g.title)}</div>` + g.maps.map(i => kartuPeta(HM_MAPS[i])).join('')).join('');
+        wrap.innerHTML = HM_GROUPS.map((g, gi) => `<div class="hm-grup"><span>${esc(g.title)}</span><button type="button" class="hm-grup-dl" onclick="downloadHeatmapPair(${gi})" title="Unduh kedua peta berdampingan dalam satu gambar"><i class="fa-solid fa-download"></i> Unduh 2 peta</button></div>` + g.maps.map(i => kartuPeta(HM_MAPS[i])).join('')).join('');
       }
 
       const strip = document.getElementById('petaSummaryStrip');
@@ -4970,9 +4973,10 @@
       if (m) m.classList.add('hidden');
     }
 
-    function downloadHeatmap(mode) {
+    // Membuat kanvas satu peta (980x700, skala 2) lengkap dengan judul dan keterangan jenis peta
+    function buildHeatmapCanvas(mode) {
       const items = window._lastExpandedPetaItems || ((appData && appData.peta_risiko) ? appData.peta_risiko : []);
-      if (!items.length) return;
+      if (!items.length) return null;
       const { cells, levelCounts } = hmBuildGridData(items, mode);
 
       const scale = 2;
@@ -4990,9 +4994,11 @@
       ctx.fillStyle = '#0F172A';
       ctx.font = `800 20px ${FONT}`;
       const map = HM_MAPS.find(m => m.mode === mode) || HM_MAPS[0];
-      const titleMap = { [mode]: `${map.title} — ITJEN KESDM` };
-      const title = titleMap[mode] || 'Peta Risiko — ITJEN KESDM';
-      ctx.fillText(title, 32, 40);
+      ctx.fillText(map.ket || map.title, 32, 40);
+      ctx.save();
+      ctx.textAlign = 'right'; ctx.fillStyle = '#64748B'; ctx.font = `700 12px ${FONT}`;
+      ctx.fillText(`Peta ${map.title.split('.')[0]} • ITJEN KESDM`, W - 32, 40);
+      ctx.restore();
       ctx.fillStyle = '#64748B';
       ctx.font = `500 12px ${FONT}`;
       ctx.font = `500 11px ${FONT}`;
@@ -5134,12 +5140,45 @@
       ctx.font = `800 12px ${FONT}`;
       ctx.fillText('LEVEL DAMPAK', gx + (5 * cw + 4 * gap) / 2, xy + 66);
 
+      return canvas;
+    }
+
+    function saveCanvasPng(canvas, nama) {
       const a = document.createElement('a');
       a.href = canvas.toDataURL('image/png', 1);
-      a.download = `Peta_Risiko_${String(mode).toUpperCase()}_${new Date().toISOString().slice(0, 10)}.png`;
+      a.download = `${nama}_${new Date().toISOString().slice(0, 10)}.png`;
       document.body.appendChild(a);
       a.click();
       document.body.removeChild(a);
+    }
+
+    function downloadHeatmap(mode) {
+      const c = buildHeatmapCanvas(mode);
+      if (c) saveCanvasPng(c, `Peta_Risiko_${String(mode).toUpperCase()}`);
+    }
+
+    // Unduh dua peta berdampingan (satu gambar) untuk dimasukkan ke dokumen atau slide perbandingan
+    function downloadHeatmapPair(groupIndex) {
+      const g = HM_GROUPS[groupIndex];
+      if (!g) return;
+      const maps = g.maps.map(i => HM_MAPS[i]);
+      const cs = maps.map(m => buildHeatmapCanvas(m.mode));
+      if (cs.some(c => !c)) return;
+      const scale = 2, W = 980, H = 700, headH = 64, gapW = 12;
+      const out = document.createElement('canvas');
+      out.width = (W * 2 + gapW) * scale;
+      out.height = (headH + H) * scale;
+      const ctx = out.getContext('2d');
+      ctx.scale(scale, scale);
+      ctx.fillStyle = '#FFFFFF'; ctx.fillRect(0, 0, W * 2 + gapW, headH + H);
+      ctx.fillStyle = '#0F172A'; ctx.font = `800 22px ${FONT}`; ctx.textBaseline = 'alphabetic';
+      ctx.fillText(`Perbandingan Peta Risiko: ${g.title} — ITJEN KESDM`, 32, 38);
+      ctx.fillStyle = '#64748B'; ctx.font = `600 12px ${FONT}`;
+      ctx.fillText(`${maps[0].ket}  |  ${maps[1].ket}`, 32, 56);
+      ctx.drawImage(cs[0], 0, headH, W, H);
+      ctx.drawImage(cs[1], W + gapW, headH, W, H);
+      ctx.fillStyle = '#E2E8F0'; ctx.fillRect(W, headH, gapW, H);
+      saveCanvasPng(out, `Perbandingan_Peta_Risiko_${maps[0].mode.toUpperCase()}_${maps[1].mode.toUpperCase()}`);
     }
 
     function filterByIrat(picName, opts = {}) {
