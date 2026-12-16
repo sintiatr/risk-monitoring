@@ -2463,10 +2463,10 @@
       });
 
       Object.values(summaryPerPic).forEach(s => {
-        s.persentase_selesai = s.total_titik > 0 ? Math.round((s.sudah_dilakukan / s.total_titik) * 1000) / 10 : 0;
+        s.persentase_selesai = s.total_titik > 0 ? Math.round((s.sudah_dilakukan / s.total_titik) * 10000) / 100 : 0;
       });
       Object.values(summaryEselon2).forEach(s => {
-        s.persentase = s.total_titik > 0 ? Math.round((s.sudah / s.total_titik) * 1000) / 10 : 0;
+        s.persentase = s.total_titik > 0 ? Math.round((s.sudah / s.total_titik) * 10000) / 100 : 0;
       });
 
       const totalTitik = Object.values(summaryEselon2).reduce((acc, s) => acc + s.total_titik, 0);
@@ -2487,7 +2487,7 @@
           total_mitigasi_tambahan: rawMitTambahanCount,
           total_pengendalian_dilakukan: totalSudah,
           total_pengendalian_belum: totalBelum,
-          persentase_kepatuhan_total: totalTitik > 0 ? Math.round((totalSudah / totalTitik) * 1000) / 10 : 0,
+          persentase_kepatuhan_total: totalTitik > 0 ? Math.round((totalSudah / totalTitik) * 10000) / 100 : 0,
           daftar_eselon2: Object.keys(summaryEselon2),
           daftar_semua_pic: orderedPics
         },
@@ -2968,8 +2968,10 @@
       return 'Kelemahan Material';
     }
 
-    const fmtPct = (a, b) => b > 0 ? Math.round((a / b) * 1000) / 10 : 0;
+    // Persentase dihitung hingga 2 desimal (tidak dibulatkan ke bilangan bulat); format Indonesia memakai koma
+    const fmtPct = (a, b) => b > 0 ? Math.round((a / b) * 10000) / 100 : 0;
     const fmtId = n => String(n).replace('.', ',');
+    const fmtDes = n => fmtId(Number(Number(n).toFixed(2)));
     const shortUnit = u => u === 'Sekretariat Inspektorat Jenderal' ? 'Sekretariat Itjen (SIJ)' : u;
     const isDone = r => r.status_pengendalian === 'Sudah Dilakukan';
     // Rencana Tindak Pengendalian (RTP) = baris yang benar-benar punya isian kolom F (bukan hasil isian sel gabungan). Total 146.
@@ -3360,7 +3362,7 @@
           chart.getDatasetMeta(i).data.forEach((bar, idx) => {
             const v = ds.data[idx];
             if (!v) return;
-            const txt = ds.isPercentage ? `${Math.round(v)}%` : String(v);
+            const txt = ds.isPercentage ? `${fmtDes(v)}%` : String(v);
             const segW = Math.abs(bar.x - bar.base);
             let fontSize = 11;
             ctx.font = `800 ${fontSize}px ${FONT}`;
@@ -3372,7 +3374,7 @@
             }
             if (segW < txtW + 2) {
               if (!ds.isPercentage || segW < 12) return;
-              const shortTxt = `${Math.round(v)}`;
+              const shortTxt = fmtDes(v);
               ctx.font = `800 8px ${FONT}`;
               ctx.fillStyle = ds.insideColor || '#fff';
               ctx.fillText(shortTxt, (bar.x + bar.base) / 2, bar.y);
@@ -3717,7 +3719,7 @@
         const sud = pics.map(p => s.perPic[p].sudah);
         const sisa = pics.map((p, i) => tot[i] - sud[i]);
         const pct = pics.map((p, i) => fmtPct(sud[i], tot[i]));
-        const pctSisa = pics.map((p, i) => tot[i] > 0 ? Math.max(0, Math.round((100 - pct[i]) * 10) / 10) : 0);
+        const pctSisa = pics.map((p, i) => tot[i] > 0 ? Math.max(0, Math.round((100 - pct[i]) * 100) / 100) : 0);
         const chip = document.getElementById('rencanaTotalChip');
         if (chip) chip.textContent = `(total ${tot.reduce((a, b) => a + b, 0)} RTP)`;
         const renColor = v => v >= 50 ? PAL.green : PAL.red;
@@ -4349,7 +4351,7 @@
         const ly = o.y + 9;                           // garis tepat di judul kotak label
         leads += `<polyline points="${edge.x.toFixed(1)},${edge.y.toFixed(1)} ${elbow.x.toFixed(1)},${elbow.y.toFixed(1)} ${xt},${ly.toFixed(1)} ${right ? xt + 8 : xt - 8},${ly.toFixed(1)}" fill="none" stroke="${p.color}" stroke-width="1.6" stroke-linejoin="round"/>`;
         const tx = right ? xt + 12 : xt - 12, an = right ? 'start' : 'end';
-        const pct = (frac * 100).toFixed(1).replace('.', ',');
+        const pct = fmtDes(frac * 100);
         texts += `<text x="${tx}" y="${(o.y + 13).toFixed(1)}" text-anchor="${an}" fill="#0F172A" font-size="13" font-weight="800">${esc(p.label)} · ${p.value} <tspan font-weight="600" fill="#64748B">(${pct}%)</tspan></text>`;
         o.lines.forEach((ln, i) => {
           texts += `<text x="${tx}" y="${(o.y + 13 + (i + 1) * LINE).toFixed(1)}" text-anchor="${an}" fill="#334155" font-size="12" font-weight="600">${esc(ln)}</text>`;
